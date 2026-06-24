@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&A Pro Gaming — احجز ددلوقتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black:   #06070C;
+    --dark:    #0B0C14;
+    --card:    #11121C;
+    --gold:    #D4A017;
+    --gold2:   #F0C040;
+    --gold3:   #FDE68A;
+    --gold-glow: rgba(212,160,23,0.35);
+    --text:    #EDEAF5;
+    --muted:   #756F8C;
+    --border:  rgba(124,108,255,0.18);
+    /* NEON GAMING ACCENTS */
+    --neon-blue:   #00E5FF;
+    --neon-blue2:  #00B8FF;
+    --neon-purple: #A855F7;
+    --neon-purple2:#7C3AED;
+    --neon-pink:   #FF2FB0;
+    --neon-glow-blue:   rgba(0,229,255,0.45);
+    --neon-glow-purple: rgba(168,85,247,0.45);
+    --grid-line: rgba(124,108,255,0.07);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black); color: var(--text); font-family: 'Cairo', sans-serif; min-height: 100vh; overflow-x: hidden;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-position: center top;
+  }
+  ::selection { background: var(--neon-purple); color: #fff; }
+  ::-webkit-scrollbar { width: 9px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--neon-blue), var(--neon-purple)); border-radius: 10px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(6,7,12,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 rgba(0,229,255,0.08), 0 4px 30px rgba(0,0,0,0.5);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: .6rem; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.15rem; color: var(--gold2); letter-spacing: 1px; }
+  .crown { font-size: 1.4rem; filter: drop-shadow(0 0 6px var(--gold)); }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s, text-shadow .2s; }
+  .nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-glow-blue); }
+  .nav-cta { background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue2)); color: #fff; border: none; padding: .5rem 1.2rem; border-radius: 6px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .9rem; cursor: pointer; transition: all .2s; box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset; }
+  .nav-cta:hover { box-shadow: 0 0 22px var(--neon-glow-purple); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 1.5rem 2rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 22% 30%, var(--neon-glow-blue) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 45% at 82% 70%, var(--neon-glow-purple) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 55% at 50% 45%, rgba(212,160,23,0.10) 0%, transparent 70%);
+    opacity: .6;
+  }
+  .hero-scanline { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px); }
+  .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .sp { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--neon-blue); box-shadow: 0 0 6px var(--neon-blue); animation: twinkle var(--d, 4s) var(--delay, 0s) infinite; opacity: 0; }
+  .sp:nth-child(3n) { background: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple); }
+  .sp:nth-child(5n) { background: var(--gold2); box-shadow: 0 0 6px var(--gold2); }
+  @keyframes twinkle { 0%,100%{ opacity:0; transform:scale(0); } 50%{ opacity:.9; transform:scale(1); } }
+  .hero-content { position: relative; z-index: 1; max-width: 650px; }
+  .logo-circle { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, #150c28, #06070C); border: 2px solid var(--gold); box-shadow: 0 0 30px var(--gold-glow), 0 0 55px var(--neon-glow-purple), inset 0 0 20px rgba(212,160,23,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 3rem; animation: logoFloat 3s ease-in-out infinite; }
+  @keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--neon-blue), var(--gold2) 45%, var(--neon-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(124,108,255,0.35));
+  }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; }
+  .hero-sub strong { color: var(--neon-blue); text-shadow: 0 0 12px var(--neon-glow-blue); }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 2rem; }
+  .badge { background: rgba(124,108,255,0.08); border: 1px solid var(--border); color: var(--gold3); font-size: .82rem; padding: .3rem .85rem; border-radius: 20px; transition: all .25s; }
+  .badge:hover { border-color: var(--neon-blue); box-shadow: 0 0 14px var(--neon-glow-blue); color: var(--neon-blue); }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-gold { background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue2)); color: #fff; border: none; padding: .9rem 2.2rem; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .25s; position: relative; }
+  .btn-gold:hover { box-shadow: 0 8px 34px var(--neon-glow-purple), 0 0 18px var(--neon-glow-blue); transform: translateY(-2px); }
+  .btn-wa { background: #25D366; color: white; border: none; padding: .9rem 2.2rem; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .25s; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  .btn-wa:hover { background: #1db954; box-shadow: 0 8px 25px rgba(37,211,102,0.3); transform: translateY(-2px); }
+
+  /* ADDRESS BANNER */
+  .address-banner { background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(168,85,247,0.05)); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; max-width: 700px; margin: 0 auto; text-align: center; }
+  .address-banner a { color: var(--neon-blue); text-decoration: none; font-size: .9rem; }
+  .address-banner a:hover { text-decoration: underline; }
+
+  /* OPEN 24/7 BANNER */
+  .open-banner { background: linear-gradient(135deg, rgba(74,222,128,0.08), rgba(74,222,128,0.03)); border: 1px solid rgba(74,222,128,0.25); border-radius: 12px; padding: .85rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; max-width: 700px; margin: .8rem auto 0; text-align: center; }
+  .open-dot { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px rgba(74,222,128,0.7); animation: pulse 2s infinite; flex-shrink: 0; }
+  .open-text { color: #4ade80; font-size: .95rem; font-weight: 700; }
+  .open-sub { color: var(--muted); font-size: .82rem; }
+
+  /* STATS */
+  .stats-bar { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; padding: 2.5rem 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(124,108,255,0.03); max-width: 1050px; margin: 0 auto; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--neon-blue); text-shadow: 0 0 18px var(--neon-glow-blue); }
+  .stat-label { color: var(--muted); font-size: .82rem; margin-top: .2rem; }
+
+  /* SECTION */
+  .section { padding: 4.5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+  .section-eye { font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--neon-purple); margin-bottom: .7rem; }
+  .section-title { font-family: 'Orbitron', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; background: linear-gradient(135deg, var(--neon-blue), var(--gold2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* ROOMS */
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.4rem; }
+
+  /* Room card visual — no images, pure CSS atmosphere */
+  .room-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: all .3s; cursor: pointer; position: relative; }
+  .room-card::after { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .room-card:hover { border-color: transparent; box-shadow: 0 0 34px var(--neon-glow-purple), 0 8px 30px rgba(0,0,0,0.5); transform: translateY(-5px); }
+  .room-card:hover::after { opacity: 1; }
+
+  .room-visual { height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; gap: .6rem; }
+  .room-visual img.room-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .room-visual img.room-photo + .room-emoji,
+  .room-visual img.room-photo ~ .room-visual-badges { position: relative; z-index: 1; }
+  .room-visual .photo-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,7,12,0.75), rgba(6,7,12,0.15)); z-index: 0; }
+
+  /* PS5 Single rooms — cyan/blue neon */
+  .room-card.ps5single .room-visual { background: linear-gradient(135deg, #051421 0%, #082236 50%, #06070C 100%); }
+  /* PS5 Multi rooms — purple neon */
+  .room-card.ps5multi .room-visual  { background: linear-gradient(135deg, #160b28 0%, #220f3d 50%, #06070C 100%); }
+  /* Pool room — pink/magenta neon */
+  .room-card.pool .room-visual      { background: linear-gradient(135deg, #1d0a1a 0%, #2c0f27 50%, #06070C 100%); }
+
+  .room-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(0,229,255,0.14), transparent 70%);
+  }
+  .room-card.ps5multi .room-visual::before { background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(168,85,247,0.16), transparent 70%); }
+  .room-card.pool .room-visual::before { background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(255,47,176,0.14), transparent 70%); }
+  .room-emoji { font-size: 3rem; position: relative; z-index: 1; filter: drop-shadow(0 0 14px var(--neon-blue)); transition: transform .3s; }
+  .room-card.ps5multi .room-emoji { filter: drop-shadow(0 0 14px var(--neon-purple)); }
+  .room-card.pool .room-emoji { filter: drop-shadow(0 0 14px var(--neon-pink)); }
+  .room-card:hover .room-emoji { transform: scale(1.15) rotate(-5deg); }
+
+  /* Netflix + Matches badges inside visual */
+  .room-visual-badges { display: flex; gap: .5rem; position: relative; z-index: 1; }
+  .vbadge { background: rgba(0,0,0,0.55); border: 1px solid rgba(0,229,255,0.3); color: var(--gold3); font-size: .68rem; padding: .18rem .55rem; border-radius: 20px; backdrop-filter: blur(4px); }
+
+  .room-stripe { height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent); opacity: 0; transition: opacity .3s; }
+  .room-card:hover .room-stripe { opacity: 1; }
+
+  .room-info { padding: 1.2rem 1.3rem 1.4rem; }
+  .room-name { font-family: 'Orbitron', sans-serif; font-size: .9rem; font-weight: 700; color: var(--gold2); margin-bottom: .5rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .room-desc { color: var(--muted); font-size: .83rem; line-height: 1.7; margin-bottom: 1rem; }
+  .room-features { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.2rem; }
+  .feat { background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.22); color: var(--gold3); font-size: .72rem; padding: .2rem .6rem; border-radius: 20px; }
+  .feat.netflix { background: rgba(229,9,20,0.12); border-color: rgba(229,9,20,0.3); color: #ff6b6b; }
+  .feat.matches { background: rgba(37,211,102,0.08); border-color: rgba(37,211,102,0.2); color: #4ade80; }
+  .room-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: .4rem; }
+  .room-price { font-family: 'Orbitron', sans-serif; font-size: 1.15rem; color: var(--gold2); text-shadow: 0 0 10px var(--gold-glow); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .room-price small { font-size: .65rem; color: var(--muted); font-family: 'Cairo', sans-serif; }
+  .room-price .price-old { font-family: 'Cairo', sans-serif; font-size: .82rem; color: var(--muted); text-decoration: line-through; text-shadow: none; }
+  .room-price .price-new { color: var(--neon-pink); text-shadow: 0 0 12px rgba(255,47,176,0.5); }
+  .avail { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: #4ade80; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ROOM NUMBER LABEL */
+  .room-num { background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.35); color: var(--neon-blue); font-size: .65rem; padding: .15rem .5rem; border-radius: 10px; font-family: 'Orbitron', sans-serif; }
+
+  /* PAYMENT */
+  .payment-section { max-width: 700px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .payment-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; box-shadow: 0 0 40px rgba(212,160,23,0.05); }
+  .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .pay-card { border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem 1rem; text-align: center; transition: all .3s; cursor: pointer; background: rgba(124,108,255,0.03); }
+  .pay-card:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px var(--neon-glow-blue); transform: translateY(-3px); }
+  .pay-icon { font-size: 2.5rem; margin-bottom: .6rem; }
+  .pay-name { font-family: 'Orbitron', sans-serif; font-size: .85rem; color: var(--gold2); font-weight: 700; margin-bottom: .4rem; }
+  .pay-num { color: var(--text); font-size: 1rem; direction: ltr; font-weight: 600; margin-bottom: .5rem; }
+  .pay-copy-btn { background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25); color: var(--gold3); font-size: .78rem; padding: .3rem 1rem; border-radius: 20px; cursor: pointer; font-family: 'Cairo', sans-serif; transition: all .2s; }
+  .pay-copy-btn:hover { background: rgba(0,229,255,0.22); }
+  .pay-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 1.3rem; line-height: 1.8; }
+  .pay-note strong { color: var(--gold2); }
+
+  /* BOOKING FORM */
+  .booking-section { max-width: 700px; margin: 0 auto; padding: 4rem 1.5rem; }
+  .booking-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.2rem; box-shadow: 0 0 50px rgba(0,229,255,0.06); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .45rem; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: .83rem; color: var(--muted); }
+  input, select, textarea { background: rgba(124,108,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: .72rem 1rem; color: var(--text); font-family: 'Cairo', sans-serif; font-size: .93rem; transition: border-color .2s, box-shadow .2s; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--neon-blue); box-shadow: 0 0 0 3px var(--neon-glow-blue); }
+  select option { background: #11121C; color: var(--text); }
+  .submit-btn { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue2)); color: #fff; border: none; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 1.1rem; font-weight: 900; cursor: pointer; margin-top: .3rem; transition: all .25s; letter-spacing: .3px; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 34px var(--neon-glow-purple); }
+  .wa-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: .8rem; }
+  .wa-note span { color: #25D366; }
+
+  /* PRICE PREVIEW */
+  .price-preview { grid-column: 1/-1; background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(168,85,247,0.05)); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; transition: border-color .3s, box-shadow .3s; }
+  .price-preview.active { border-color: var(--neon-blue); box-shadow: 0 0 22px var(--neon-glow-blue); }
+  .price-preview-label { color: var(--muted); font-size: .9rem; }
+  .price-preview-value { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--gold2); text-shadow: 0 0 15px var(--gold-glow); }
+  .price-preview-value small { font-size: .7rem; color: var(--muted); font-family: 'Cairo', sans-serif; font-weight: 400; }
+  .price-preview-value .price-old { font-size: .85rem; color: var(--muted); text-decoration: line-through; text-shadow: none; margin-left: .4rem; }
+  .price-preview-detail { color: var(--gold3); font-size: .8rem; width: 100%; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal { background: var(--card); border: 1px solid rgba(0,229,255,0.4); border-radius: 20px; padding: 2.5rem 2rem; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 0 60px var(--neon-glow-purple); transform: scale(.9); transition: transform .3s; }
+  .modal-overlay.show .modal { transform: scale(1); }
+  .modal-icon { font-size: 3.5rem; margin-bottom: .8rem; }
+  .modal h2 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: var(--gold2); margin-bottom: .8rem; }
+  .modal p { color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: .92rem; }
+  .modal-wa { display: inline-flex; align-items: center; gap: .5rem; background: #25D366; color: white; text-decoration: none; padding: .75rem 2rem; border-radius: 8px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .95rem; margin-bottom: .8rem; width: 100%; justify-content: center; transition: background .2s; }
+  .modal-wa:hover { background: #1db954; }
+  .modal-close { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: .6rem 2rem; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: .9rem; cursor: pointer; width: 100%; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card); border: 1px solid var(--neon-blue); color: var(--gold3); padding: .7rem 1.5rem; border-radius: 8px; font-size: .88rem; z-index: 300; transition: transform .3s ease; box-shadow: 0 4px 24px var(--neon-glow-blue); white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* STATUS BADGES */
+  .status-badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; padding: .25rem .65rem; border-radius: 20px; transition: all .3s; }
+  .status-available  { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.4); color: #4ade80; }
+  .status-busy       { background: rgba(250,204,21,0.15);  border: 1px solid rgba(250,204,21,0.4);  color: #facc15; }
+  .status-booked     { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.4); color: #f87171; }
+  .status-dot-a { width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite;flex-shrink:0; }
+  .status-dot-b { width:8px;height:8px;border-radius:50%;background:#facc15;animation:pulse 1.5s infinite;flex-shrink:0; }
+  .status-dot-r { width:8px;height:8px;border-radius:50%;background:#f87171;flex-shrink:0; }
+  .room-card.room-busy   { opacity: .88; }
+  .room-card.room-booked { opacity: .72; filter: grayscale(20%); }
+
+  /* ADMIN BUTTON */
+  .admin-toggle-btn { position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 150; background: rgba(11,12,20,0.95); border: 1px solid var(--border); color: var(--muted); padding: .55rem 1rem; border-radius: 8px; font-family: "Cairo",sans-serif; font-size: .8rem; cursor: pointer; backdrop-filter: blur(10px); transition: all .2s; }
+  .admin-toggle-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); box-shadow: 0 0 14px var(--neon-glow-blue); }
+
+  /* ADMIN PANEL */
+  .admin-panel { position: fixed; bottom: 5rem; left: 1.5rem; z-index: 150; background: #0c0d16; border: 1px solid rgba(0,229,255,0.3); border-radius: 16px; padding: 1.4rem; width: 300px; box-shadow: 0 0 40px rgba(0,0,0,0.6); display: none; max-height: 80vh; overflow-y: auto; }
+  .admin-panel.open { display: block; }
+  .admin-panel h3 { font-family:"Orbitron",sans-serif; font-size:.85rem; color:var(--gold2); margin-bottom:1rem; text-align:center; }
+  .admin-login { display:flex; flex-direction:column; gap:.6rem; }
+  .admin-login input { background:rgba(124,108,255,0.06); border:1px solid var(--border); border-radius:7px; padding:.6rem .9rem; color:var(--text); font-family:"Cairo",sans-serif; font-size:.9rem; }
+  .admin-login input:focus { outline:none; border-color:var(--neon-blue); }
+  .admin-login button { background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue2)); color:#fff; border:none; border-radius:7px; padding:.6rem; font-family:"Cairo",sans-serif; font-weight:700; font-size:.9rem; cursor:pointer; }
+  .admin-rooms { display:none; flex-direction:column; gap:.8rem; }
+  .admin-rooms.visible { display:flex; }
+  .admin-room-row { display:flex; flex-direction:column; gap:.35rem; }
+  .admin-room-label { font-size:.78rem; color:var(--muted); }
+  .admin-room-btns { display:flex; gap:.4rem; }
+  .admin-room-btns button { flex:1; padding:.4rem .2rem; border-radius:6px; border:1px solid transparent; font-family:"Cairo",sans-serif; font-size:.72rem; cursor:pointer; transition:all .2s; font-weight:700; }
+  .btn-set-a { background:rgba(74,222,128,0.15); border-color:rgba(74,222,128,0.3); color:#4ade80; }
+  .btn-set-b { background:rgba(250,204,21,0.15);  border-color:rgba(250,204,21,0.3);  color:#facc15; }
+  .btn-set-r { background:rgba(248,113,113,0.15); border-color:rgba(248,113,113,0.3); color:#f87171; }
+  .btn-set-a.active,.btn-set-b.active,.btn-set-r.active { filter:brightness(1.5); transform:scale(1.05); }
+  .admin-logout { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:6px; padding:.4rem; font-family:"Cairo",sans-serif; font-size:.75rem; cursor:pointer; width:100%; margin-top:.5rem; }
+
+  /* RECEIPT BOX */
+  .receipt-box { margin-top: 1.3rem; background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.2); border-radius: 14px; padding: 1.2rem 1rem; text-align: center; }
+  .receipt-title { color: #4ade80; font-weight: 700; font-size: .95rem; margin-bottom: .4rem; }
+  .receipt-desc { color: var(--muted); font-size: .82rem; margin-bottom: .9rem; line-height: 1.6; }
+  .receipt-btn { display: inline-flex; align-items: center; gap: .5rem; background: #25D366; color: white; text-decoration: none; padding: .65rem 1.5rem; border-radius: 8px; font-family: "Cairo", sans-serif; font-weight: 700; font-size: .9rem; transition: background .2s; }
+  .receipt-btn:hover { background: #1db954; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: .85rem; line-height: 2; }
+  footer .brand { font-family: 'Orbitron', sans-serif; color: var(--gold2); font-size: .9rem; }
+
+  @media (max-width: 580px) {
+    .nav-links { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .payment-methods { grid-template-columns: 1fr; }
+    .stats-bar { gap: 1.5rem; }
+    .logo-circle { width: 100px; height: 100px; font-size: 2.5rem; }
+  }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-item {
+    position: relative; border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4/3; cursor: pointer;
+    border: 1px solid var(--border);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 0 25px var(--neon-glow-blue); border-color: var(--neon-blue); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; display: block; }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(6,7,12,0.88) 0%, rgba(6,7,12,0.1) 55%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1rem; opacity: 0; transition: opacity .3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-title { font-family: 'Orbitron', sans-serif; font-size: .82rem; color: var(--gold2); font-weight: 700; margin-bottom: .2rem; }
+  .gallery-desc  { color: var(--muted); font-size: .75rem; }
+
+  /* LIGHTBOX */
+  .lightbox-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .lightbox-overlay.show { opacity: 1; pointer-events: auto; }
+  .lb-content { position: relative; max-width: 90vw; max-height: 85vh; }
+  .lb-content img { max-width: 90vw; max-height: 82vh; border-radius: 12px; border: 1px solid var(--border); object-fit: contain; display: block; }
+  .lb-caption { text-align: center; color: var(--gold3); font-size: .9rem; margin-top: .7rem; font-family: 'Orbitron', sans-serif; }
+  .lb-close { position: fixed; top: 1.2rem; left: 1.2rem; background: rgba(0,229,255,0.12); border: 1px solid var(--border); color: var(--neon-blue); width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+  .lb-close:hover { background: rgba(0,229,255,0.3); }
+  .lb-prev, .lb-next { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(0,229,255,0.12); border: 1px solid var(--border); color: var(--neon-blue); width: 48px; height: 48px; border-radius: 50%; font-size: 1.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+  .lb-prev:hover, .lb-next:hover { background: rgba(0,229,255,0.3); }
+  .lb-prev { right: 1rem; }
+  .lb-next { left: 1rem; }
+
+
+  /* BOOKING TIME BADGE */
+  .booking-time {
+    display: block;
+    font-size: .7rem;
+    color: #fca5a5;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 400;
+    margin-top: .15rem;
+  }
+
+  /* OFFERS SECTION */
+  .offers-section { padding: 0 1.5rem; max-width: 1100px; margin: 2.5rem auto 0; display: none; }
+  .offers-section.has-offers { display: block; }
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .offer-card { position: relative; background: linear-gradient(135deg, rgba(168,85,247,0.14), rgba(0,229,255,0.05)); border: 1px solid var(--neon-purple); border-radius: 14px; padding: 1.2rem 1.3rem; overflow: hidden; box-shadow: 0 0 24px rgba(168,85,247,0.12); }
+  .offer-card::before { content: '🔥'; position: absolute; top: -10px; left: -10px; font-size: 4rem; opacity: .08; }
+  .offer-badge { display: inline-block; background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue2)); color: #fff; font-weight: 900; font-size: .75rem; padding: .25rem .7rem; border-radius: 20px; margin-bottom: .6rem; font-family: 'Orbitron', sans-serif; }
+  .offer-title { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--gold3); font-size: 1.05rem; margin-bottom: .4rem; }
+  .offer-desc { color: var(--text); font-size: .88rem; line-height: 1.7; opacity: .9; }
+
+  /* ADMIN: SUB SECTIONS */
+  .admin-subsection { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
+  .admin-subsection h4 { font-family:"Orbitron",sans-serif; font-size:.78rem; color:var(--gold2); margin-bottom:.7rem; text-align:center; }
+  .admin-form { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .9rem; }
+  .admin-form input, .admin-form select, .admin-form textarea {
+    background: rgba(212,160,23,0.06); border: 1px solid var(--border); border-radius: 7px;
+    padding: .5rem .7rem; color: var(--text); font-family: 'Cairo', sans-serif; font-size: .82rem; width: 100%;
+  }
+  .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { outline: none; border-color: var(--gold); }
+  .admin-form .checks { display: flex; gap: .8rem; font-size: .78rem; color: var(--muted); }
+  .admin-form .checks label { display: flex; align-items: center; gap: .3rem; cursor: pointer; }
+  .admin-form-submit { background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue2)); color:#fff; border:none; border-radius:7px; padding:.55rem; font-family:"Cairo",sans-serif; font-weight:700; font-size:.82rem; cursor:pointer; }
+  .admin-list-item { display: flex; align-items: center; justify-content: space-between; gap: .5rem; background: rgba(212,160,23,0.05); border: 1px solid var(--border); border-radius: 7px; padding: .5rem .7rem; font-size: .78rem; color: var(--text); margin-bottom: .4rem; }
+  .admin-list-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-list-del { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.4); color: #f87171; border-radius: 6px; padding: .25rem .6rem; font-size: .72rem; cursor: pointer; flex-shrink: 0; }
+  .admin-list-del:hover { background: rgba(248,113,113,0.3); }
+  .admin-empty-note { font-size: .75rem; color: var(--muted); text-align: center; padding: .3rem 0; }
+
+  /* DISCOUNT ADMIN */
+  .discount-box { display: flex; flex-direction: column; gap: .6rem; }
+  .discount-row { display: flex; align-items: center; gap: .5rem; }
+  .discount-row input[type="number"] { flex: 1; }
+  .discount-toggle-btn { flex-shrink: 0; border: none; border-radius: 7px; padding: .55rem .9rem; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .78rem; cursor: pointer; transition: all .2s; }
+  .discount-toggle-btn.is-off { background: rgba(74,222,128,0.18); border: 1px solid rgba(74,222,128,0.4); color: #4ade80; }
+  .discount-toggle-btn.is-on  { background: rgba(248,113,113,0.18); border: 1px solid rgba(248,113,113,0.4); color: #f87171; }
+  .discount-status { font-size: .75rem; text-align: center; padding: .4rem; border-radius: 6px; background: rgba(124,108,255,0.06); color: var(--muted); }
+  .discount-status.active { color: var(--neon-pink); background: rgba(255,47,176,0.08); border: 1px solid rgba(255,47,176,0.3); font-weight: 700; }
+
+  /* IMAGE UPLOAD (ADMIN) */
+  .img-upload-row { display: flex; align-items: center; gap: .5rem; }
+  .img-upload-label { flex: 1; display: flex; align-items: center; justify-content: center; gap: .4rem; background: rgba(0,229,255,0.08); border: 1px dashed rgba(0,229,255,0.35); border-radius: 7px; padding: .55rem .7rem; color: var(--neon-blue); font-family: 'Cairo', sans-serif; font-size: .78rem; cursor: pointer; transition: all .2s; text-align: center; }
+  .img-upload-label:hover { background: rgba(0,229,255,0.16); }
+  .img-upload-row input[type="file"] { display: none; }
+  .img-preview-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; display: none; }
+  .img-preview-thumb.show { display: block; }
+  .img-clear-btn { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.4); color: #f87171; border-radius: 6px; padding: .4rem .55rem; font-size: .72rem; cursor: pointer; display: none; flex-shrink: 0; }
+  .img-clear-btn.show { display: block; }
+
+</style>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="crown">👑</span> M&A PRO GAMING</div>
+  <ul class="nav-links">
+    <li><a href="#rooms">الأوض</a></li>
+    <li><a href="#gallery">📸 معرض الصور</a></li>
+    <li><a href="#payment">الدفع</a></li>
+    <li><a href="#booking">احجز ددلوقتي</a></li>
+    <li><a href="https://www.instagram.com/m_a_pro_gaming?igsh=MXJtMHRqM21ic2w3ZQ==" target="_blank" style="color:#E1306C">📸</a></li>
+    <li><a href="#footer">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجز ددلوقتي 🎮</button>
+</nav>
+
+<div class="sparkles" id="sparkles"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scanline"></div>
+  <div class="hero-content">
+    <div class="logo-circle">👑</div>
+    <h1>M&A PRO GAMING</h1>
+    <p class="hero-sub">
+      دلوقتي تقدر تستمتع بأحلى وقت مع صحابك!<br>
+      <strong>بلايستيشن 5</strong> بأحدث الألعاب + <strong>بلياردو احترافي</strong><br>
+      شاشات كبيرة • مكان مريح • تحديات وأحلى جو
+    </p>
+    <div class="hero-badges">
+      <span class="badge">🎮 PS5 سينجل ومالتي</span>
+      <span class="badge">🎱 بلياردو احترافي</span>
+      <span class="badge">📺 نتفلكس</span>
+      <span class="badge">⚽ جميع الماتشات لايف</span>
+      <span class="badge">🏆 تورنامنت يومي</span>
+      <span class="badge">🕐 مفتوح 24/7</span>
+    </div>
+    <div class="hero-buttons">
+      <button class="btn-gold" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">احجز أوضتك ددلوقتي</button>
+      <a class="btn-wa" href="https://wa.me/201013512258" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.523 5.855L0 24l6.335-1.502C8.05 23.455 9.982 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.587-.504-5.084-1.382l-.365-.217-3.762.892.952-3.664-.239-.375C2.514 15.614 2 13.869 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        كلمنا على واتساب
+      </a>
+    </div>
+    <br>
+    <div class="address-banner">
+      <span>📍</span>
+      <span>شارع جيهان — حي الجامعة، أمام وكالة أبو ريه</span>
+      <a href="https://maps.app.goo.gl/tk24fXiuUmprV2ma9" target="_blank">📌 خريطة جوجل</a>
+    </div>
+    <div class="open-banner">
+      <div class="open-dot"></div>
+      <span class="open-text">مفتوح 24 ساعة — 7 أيام في الأسبوع</span>
+      <span class="open-sub">بدون إجازات، بدون انقطاع</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">أوض متاحة</div></div>
+  <div class="stat"><div class="stat-num">75 ج</div><div class="stat-label">PS5 سينجل / ساعة</div></div>
+  <div class="stat"><div class="stat-num">85 ج</div><div class="stat-label">PS5 مالتي / ساعة</div></div>
+  <div class="stat"><div class="stat-num">120 ج</div><div class="stat-label">بلياردو / ساعة</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">مفتوح دايماً</div></div>
+</div>
+
+<!-- OFFERS -->
+<div class="offers-section" id="offersSection">
+  <div class="section-header">
+    <div class="section-eye">— محدش يفوته —</div>
+    <h2 class="section-title">🔥 العروض الحالية</h2>
+  </div>
+  <div class="offers-grid" id="offersGrid"></div>
+</div>
+
+<!-- ROOMS -->
+<section class="section" id="rooms">
+  <div class="section-header">
+    <div class="section-eye">— اختار أوضتك —</div>
+    <h2 class="section-title">الأوض المتاحة</h2>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- PS5 SINGLE 1 -->
+    <div class="room-card ps5single" id="card-ps5single1" data-room="ps5single1">
+      <div class="room-visual">
+        <div class="room-emoji">🎮</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">01</span>
+          PS5 سينجل
+          <span id="badge-ps5single1" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">تجربة PS5 فردية بأحدث الألعاب، شاشة كبيرة عالية الدقة، جو هادي ومريح.</div>
+        <div class="room-features">
+          <span class="feat">PS5 أصلي</span>
+          <span class="feat">أحدث الألعاب</span>
+          <span class="feat">شاشة كبيرة</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-ps5single1" data-base-price="75"><span class="price-display">75 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PS5 SINGLE 2 -->
+    <div class="room-card ps5single" id="card-ps5single2" data-room="ps5single2">
+      <div class="room-visual">
+        <div class="room-emoji">🎮</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">02</span>
+          PS5 سينجل
+          <span id="badge-ps5single2" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">تجربة PS5 فردية بأحدث الألعاب، شاشة كبيرة عالية الدقة، جو هادي ومريح.</div>
+        <div class="room-features">
+          <span class="feat">PS5 أصلي</span>
+          <span class="feat">أحدث الألعاب</span>
+          <span class="feat">شاشة كبيرة</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-ps5single2" data-base-price="75"><span class="price-display">75 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PS5 MULTI 1 -->
+    <div class="room-card ps5multi" id="card-ps5multi1" data-room="ps5multi1">
+      <div class="room-visual">
+        <div class="room-emoji">🕹️</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">03</span>
+          PS5 مالتي
+          <span id="badge-ps5multi1" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">العب مع صحابك من 2 لغاية 4 لاعبين، جو تنافسي وأحلى وقت مع الشلة.</div>
+        <div class="room-features">
+          <span class="feat">PS5 أصلي</span>
+          <span class="feat">أحدث الألعاب</span>
+          <span class="feat">2-4 لاعبين</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-ps5multi1" data-base-price="85"><span class="price-display">85 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PS5 MULTI 2 -->
+    <div class="room-card ps5multi" id="card-ps5multi2" data-room="ps5multi2">
+      <div class="room-visual">
+        <div class="room-emoji">🕹️</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">04</span>
+          PS5 مالتي
+          <span id="badge-ps5multi2" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">العب مع صحابك من 2 لغاية 4 لاعبين، جو تنافسي وأحلى وقت مع الشلة.</div>
+        <div class="room-features">
+          <span class="feat">PS5 أصلي</span>
+          <span class="feat">أحدث الألعاب</span>
+          <span class="feat">2-4 لاعبين</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-ps5multi2" data-base-price="85"><span class="price-display">85 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PS5 MULTI 3 -->
+    <div class="room-card ps5multi" id="card-ps5multi3" data-room="ps5multi3">
+      <div class="room-visual">
+        <div class="room-emoji">🕹️</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">05</span>
+          PS5 مالتي
+          <span id="badge-ps5multi3" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">العب مع صحابك من 2 لغاية 4 لاعبين، جو تنافسي وأحلى وقت مع الشلة.</div>
+        <div class="room-features">
+          <span class="feat">PS5 أصلي</span>
+          <span class="feat">أحدث الألعاب</span>
+          <span class="feat">2-4 لاعبين</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-ps5multi3" data-base-price="85"><span class="price-display">85 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POOL -->
+    <div class="room-card pool" id="card-pool" data-room="pool">
+      <div class="room-visual">
+        <div class="room-emoji">🎱</div>
+        <div class="room-visual-badges">
+          <span class="vbadge">📺 نتفلكس</span>
+          <span class="vbadge">⚽ الماتشات</span>
+        </div>
+      </div>
+      <div class="room-stripe"></div>
+      <div class="room-info">
+        <div class="room-name">
+          <span class="room-num">06</span>
+          أوضة البلياردو
+          <span id="badge-pool" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>
+        </div>
+        <div class="room-desc">طاولة بلياردو احترافية في أوضة مريحة وهادية، أحلى وقت مع أصحابك أو تحدي تنافسي.</div>
+        <div class="room-features">
+          <span class="feat">طاولة احترافية</span>
+          <span class="feat">إضاءة مميزة</span>
+          <span class="feat">2-4 لاعبين</span>
+          <span class="feat netflix">📺 نتفلكس</span>
+          <span class="feat matches">⚽ جميع الماتشات</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price" id="price-pool" data-base-price="120"><span class="price-display">120 <small>جنيه / ساعة</small></span></div>
+          <div class="avail"><span class="dot"></span> متاحة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC EXTRA ROOMS INJECTED HERE -->
+    <div id="extraRoomsGrid" style="display:contents"></div>
+
+  </div>
+</section>
+
+
+<!-- GALLERY SECTION -->
+<section class="section" id="gallery">
+  <div class="section-header">
+    <div class="section-eye">— شوف بعيونك —</div>
+    <h2 class="section-title">معرض الصور</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(0)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg" alt="🎱 البلياردو" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🎱 البلياردو</div>
+        <div class="gallery-desc">أوضة البلياردو الاحترافية</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(1)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302206/img2_swvw6d.jpg" alt="🎮 PS5 — GTA V" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🎮 PS5 — GTA V</div>
+        <div class="gallery-desc">شاشة كبيرة وأحدث الألعاب</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(2)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302204/img3_lk9yu2.jpg" alt="🎮 PS5 — Crash CTR" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🎮 PS5 — Crash CTR</div>
+        <div class="gallery-desc">شاشة كبيرة وأحدث الألعاب</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(3)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302204/img4_nwdzgr.jpg" alt="🎮 PS5 — COD Black Ops" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🎮 PS5 — COD Black Ops</div>
+        <div class="gallery-desc">شاشة كبيرة وأحدث الألعاب</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(4)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302205/img5_z1ax0o.jpg" alt="🎮 PS5 — WWE 2K25" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🎮 PS5 — WWE 2K25</div>
+        <div class="gallery-desc">شاشة كبيرة وأحدث الألعاب</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(5)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302211/img6_ph15ap.jpg" alt="🕹️ مالتي بلير" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🕹️ مالتي بلير</div>
+        <div class="gallery-desc">العب مع صحابك في جو رهيب</div>
+      </div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(6)">
+      <img src="https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302208/img7_nplwc9.jpg" alt="🏠 الاستقبال" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-title">🏠 الاستقبال</div>
+        <div class="gallery-desc">مكان مريح ومجهز بالكامل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="event.stopPropagation();moveLightbox(-1)">‹</button>
+  <button class="lb-next" onclick="event.stopPropagation();moveLightbox(1)">›</button>
+  <div class="lb-content" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="payment-section" id="payment">
+  <div class="section-header">
+    <div class="section-eye">— ادفع بسهولة —</div>
+    <h2 class="section-title">طرق الدفع أونلاين</h2>
+  </div>
+  <div class="payment-box">
+    <div class="payment-methods">
+      <div class="pay-card" onclick="copyNumber('01039596173', 'فودافون كاش')">
+        <div class="pay-icon">🔴</div>
+        <div class="pay-name">Vodafone Cash</div>
+        <div class="pay-num">01039596173</div>
+        <button class="pay-copy-btn">📋 انسخ الرقم</button>
+      </div>
+      <div class="pay-card" onclick="copyNumber('01013512258', 'فودافون كاش')">
+        <div class="pay-icon">🔴</div>
+        <div class="pay-name">Vodafone Cash</div>
+        <div class="pay-num">01013512258</div>
+        <button class="pay-copy-btn">📋 انسخ الرقم</button>
+      </div>
+      <div class="pay-card" onclick="copyNumber('01013512258', 'انستا باي')">
+        <div class="pay-icon">💜</div>
+        <div class="pay-name">InstaPay</div>
+        <div class="pay-num">01013512258</div>
+        <button class="pay-copy-btn">📋 انسخ الرقم</button>
+      </div>
+    </div>
+    <div class="receipt-box">
+      <div class="receipt-title">📤 بعت الإيصال بعد الدفع</div>
+      <p class="receipt-desc">بعد ما تدفع أونلاين، ابعت صورة الإيصال على واتساب وهنأكدلك الحجز فوراً</p>
+      <a class="receipt-btn" href="https://wa.me/201013512258?text=%D8%B3%D9%84%D8%A7%D9%85%20M%26A%20Pro%20Gaming%20%F0%9F%91%8B%0A%D8%A8%D8%B9%D8%AA%D9%84%D9%83%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%E2%9C%85%0A%D8%A7%D8%B3%D9%85%D9%8A%3A%20" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.523 5.855L0 24l6.335-1.502C8.05 23.455 9.982 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.587-.504-5.084-1.382l-.365-.217-3.762.892.952-3.664-.239-.375C2.514 15.614 2 13.869 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        ابعت الإيصال على واتساب
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="booking-section" id="booking">
+  <div class="section-header">
+    <div class="section-eye">— بعتلنا تفاصيلك —</div>
+    <h2 class="section-title">احجز أوضتك ددلوقتي</h2>
+  </div>
+  <div class="booking-box">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>اسمك</label>
+        <input type="text" id="name" placeholder="مثال: محمد أحمد" />
+      </div>
+      <div class="form-group">
+        <label>رقم موبايلك</label>
+        <input type="tel" id="phone" placeholder="01xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label>نوع الأوضة</label>
+        <select id="room" onchange="updatePricePreview()">
+          <option value="">اختار الأوضة</option>
+          <option value="ps5single1" data-price="75">🎮 PS5 سينجل — أوضة 1 (75 ج/ساعة)</option>
+          <option value="ps5single2" data-price="75">🎮 PS5 سينجل — أوضة 2 (75 ج/ساعة)</option>
+          <option value="ps5multi1" data-price="85">🕹️ PS5 مالتي — أوضة 3 (85 ج/ساعة)</option>
+          <option value="ps5multi2" data-price="85">🕹️ PS5 مالتي — أوضة 4 (85 ج/ساعة)</option>
+          <option value="ps5multi3" data-price="85">🕹️ PS5 مالتي — أوضة 5 (85 ج/ساعة)</option>
+          <option value="pool" data-price="120">🎱 بلياردو — أوضة 6 (120 ج/ساعة)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>عدد اللاعبين</label>
+        <input type="number" id="players" placeholder="مثال: 2" min="1" max="4" />
+      </div>
+      <div class="form-group">
+        <label>يوم الحجز</label>
+        <input type="date" id="date" />
+      </div>
+      <div class="form-group">
+        <label>الوقت المطلوب</label>
+        <select id="time">
+          <option value="">اختار الوقت</option>
+          <option value="12:00 ص">12:00 ص — منتصف الليل</option>
+          <option value="1:00 ص">1:00 ص</option>
+          <option value="2:00 ص">2:00 ص</option>
+          <option value="3:00 ص">3:00 ص</option>
+          <option value="4:00 ص">4:00 ص</option>
+          <option value="5:00 ص">5:00 ص — الفجر</option>
+          <option value="6:00 ص">6:00 ص</option>
+          <option value="7:00 ص">7:00 ص</option>
+          <option value="8:00 ص">8:00 ص</option>
+          <option value="9:00 ص">9:00 ص</option>
+          <option value="10:00 ص">10:00 ص</option>
+          <option value="11:00 ص">11:00 ص</option>
+          <option value="12:00 م">12:00 م — الضهر</option>
+          <option value="1:00 م">1:00 م</option>
+          <option value="2:00 م">2:00 م</option>
+          <option value="3:00 م">3:00 م</option>
+          <option value="4:00 م">4:00 م — العصر</option>
+          <option value="5:00 م">5:00 م</option>
+          <option value="6:00 م">6:00 م</option>
+          <option value="7:00 م">7:00 م</option>
+          <option value="8:00 م">8:00 م</option>
+          <option value="9:00 م">9:00 م</option>
+          <option value="10:00 م">10:00 م</option>
+          <option value="11:00 م">11:00 م</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>المدة (عدد الساعات)</label>
+        <select id="duration" onchange="updatePricePreview()">
+          <option value="">اختار المدة</option>
+          <option value="1" data-label="ساعة">ساعة</option>
+          <option value="2" data-label="ساعتين">ساعتين</option>
+          <option value="3" data-label="3 ساعات">3 ساعات</option>
+          <option value="4" data-label="4 ساعات">4 ساعات</option>
+          <option value="5" data-label="5 ساعات">5 ساعات</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select id="payment-method">
+          <option value="">اختار طريقة الدفع</option>
+          <option value="cash">💵 كاش عند الوصول</option>
+          <option value="vodafone">🔴 فودافون كاش</option>
+          <option value="instapay">💜 انستا باي</option>
+        </select>
+      </div>
+
+      <!-- PRICE PREVIEW -->
+      <div class="price-preview" id="pricePreview">
+        <span class="price-preview-label">💰 السعر التقديري</span>
+        <span class="price-preview-value" id="pricePreviewValue">— <small>اختار الأوضة والمدة</small></span>
+        <span class="price-preview-detail" id="pricePreviewDetail"></span>
+      </div>
+
+      <div class="form-group full">
+        <label>ملاحظات (اختياري)</label>
+        <input type="text" id="notes" placeholder="أي طلب خاص..." />
+      </div>
+      <div class="form-group full">
+        <button class="submit-btn" onclick="submitBooking()">🎮 احجز ددلوقتي عبر واتساب</button>
+        <p class="wa-note">هيتبعتلك الحجز على واتساب <span>01013512258</span> مباشرةً ✅</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ADMIN BOOKING MODAL -->
+<div class="modal-overlay" id="bookModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-icon">📅</div>
+    <h2>حجز أوضة</h2>
+    <p style="margin-bottom:.8rem;font-size:.85rem;color:var(--gold2)" id="bookModalRoomName"></p>
+    <div style="display:flex;flex-direction:column;gap:.8rem;text-align:right">
+      <div>
+        <label style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:.3rem">📅 يوم الحجز</label>
+        <input type="date" id="bookDate" style="width:100%;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;color:var(--text);font-family:Cairo,sans-serif;font-size:.95rem">
+      </div>
+      <div>
+        <label style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:.3rem">⏰ من الساعة</label>
+        <input type="time" id="bookFrom" style="width:100%;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;color:var(--text);font-family:Cairo,sans-serif;font-size:.95rem">
+      </div>
+      <div>
+        <label style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:.3rem">⏰ لحد الساعة</label>
+        <input type="time" id="bookTo" style="width:100%;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;color:var(--text);font-family:Cairo,sans-serif;font-size:.95rem">
+      </div>
+    </div>
+    <br>
+    <button onclick="confirmBooking()" style="width:100%;padding:.85rem;background:linear-gradient(135deg,var(--gold),#B8860B);color:#07080A;border:none;border-radius:8px;font-family:Cairo,sans-serif;font-weight:700;font-size:1rem;cursor:pointer;margin-bottom:.6rem">✅ تأكيد الحجز</button>
+    <button class="modal-close" onclick="closeBookModal()">إلغاء</button>
+  </div>
+</div>
+
+
+<!-- CONFLICT ALERT MODAL -->
+<div class="modal-overlay" id="conflictModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-icon" id="conflictIcon">🚫</div>
+    <h2 id="conflictTitle">الأوضة محجوزة!</h2>
+    <p id="conflictMsg" style="white-space:pre-line;margin-bottom:1rem"></p>
+    <div id="conflictSuggestions" style="display:none;margin-bottom:1.2rem">
+      <p style="color:var(--gold2);font-size:.85rem;font-weight:700;margin-bottom:.6rem">✨ الأوض المتاحة دلوقتي:</p>
+      <div id="conflictSuggestionsList" style="display:flex;flex-direction:column;gap:.5rem"></div>
+    </div>
+    <button onclick="closeConflictModal()" style="width:100%;padding:.85rem;background:linear-gradient(135deg,var(--gold),#B8860B);color:#07080A;border:none;border-radius:8px;font-family:Cairo,sans-serif;font-weight:700;font-size:1rem;cursor:pointer">حسناً، هختار تاني 👍</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <p class="brand">👑 M&A PRO GAMING</p>
+  <p>📍 شارع جيهان — حي الجامعة، أمام وكالة أبو ريه</p>
+  <p>🕐 مفتوح 24 ساعة — 7 أيام في الأسبوع</p>
+  <p>📞 <a href="tel:+201013512258" style="color:var(--gold2);text-decoration:none">01013512258</a></p>
+  <p>
+    <a href="https://wa.me/201013512258" target="_blank" style="color:#25D366;text-decoration:none">💬 واتساب</a>
+    &nbsp;|&nbsp;
+    <a href="https://www.instagram.com/m_a_pro_gaming?igsh=MXJtMHRqM21ic2w3ZQ==" target="_blank" style="color:#E1306C;text-decoration:none">📸 انستجرام</a>
+    &nbsp;|&nbsp;
+    <a href="https://maps.app.goo.gl/tk24fXiuUmprV2ma9" target="_blank" style="color:var(--gold2);text-decoration:none">📌 خريطة جوجل</a>
+  </p>
+  <p style="margin-top:.8rem;color:#3d3320;font-size:.75rem">جميع الحقوق محفوظة © 2025 M&A Pro Gaming</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🎮</div>
+    <h2>جاهز!</h2>
+    <p id="modal-msg">هيتفتحلك واتساب عشان تبعت تفاصيل حجزك مباشرةً.</p>
+    <a class="modal-wa" id="modal-link" href="#" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.523 5.855L0 24l6.335-1.502C8.05 23.455 9.982 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.587-.504-5.084-1.382l-.365-.217-3.762.892.952-3.664-.239-.375C2.514 15.614 2 13.869 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      افتح واتساب
+    </a>
+    <button class="modal-close" onclick="closeModal()">إلغاء</button>
+  </div>
+</div>
+
+<!-- ADMIN TOGGLE BTN -->
+<button class="admin-toggle-btn" onclick="toggleAdmin()">⚙️ إدارة</button>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <h3>👑 لوحة التحكم</h3>
+  <div class="admin-login" id="adminLogin">
+    <input type="password" id="adminPass" placeholder="كلمة السر" onkeydown="if(event.key==='Enter')checkPass()" />
+    <button onclick="checkPass()">دخول</button>
+  </div>
+  <div class="admin-rooms" id="adminRooms">
+
+    <div class="admin-room-row">
+      <div class="admin-room-label">🎮 PS5 سينجل — أوضة 1</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-ps5single1-a" onclick="setStatus('ps5single1','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-ps5single1-b" onclick="setStatus('ps5single1','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-ps5single1-r" onclick="openBookModal('ps5single1')">احجز</button>
+      </div>
+    </div>
+    <div class="admin-room-row">
+      <div class="admin-room-label">🎮 PS5 سينجل — أوضة 2</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-ps5single2-a" onclick="setStatus('ps5single2','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-ps5single2-b" onclick="setStatus('ps5single2','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-ps5single2-r" onclick="openBookModal('ps5single2')">احجز</button>
+      </div>
+    </div>
+    <div class="admin-room-row">
+      <div class="admin-room-label">🕹️ PS5 مالتي — أوضة 3</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-ps5multi1-a" onclick="setStatus('ps5multi1','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-ps5multi1-b" onclick="setStatus('ps5multi1','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-ps5multi1-r" onclick="openBookModal('ps5multi1')">احجز</button>
+      </div>
+    </div>
+    <div class="admin-room-row">
+      <div class="admin-room-label">🕹️ PS5 مالتي — أوضة 4</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-ps5multi2-a" onclick="setStatus('ps5multi2','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-ps5multi2-b" onclick="setStatus('ps5multi2','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-ps5multi2-r" onclick="openBookModal('ps5multi2')">احجز</button>
+      </div>
+    </div>
+    <div class="admin-room-row">
+      <div class="admin-room-label">🕹️ PS5 مالتي — أوضة 5</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-ps5multi3-a" onclick="setStatus('ps5multi3','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-ps5multi3-b" onclick="setStatus('ps5multi3','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-ps5multi3-r" onclick="openBookModal('ps5multi3')">احجز</button>
+      </div>
+    </div>
+    <div class="admin-room-row">
+      <div class="admin-room-label">🎱 البلياردو — أوضة 6</div>
+      <div class="admin-room-btns">
+        <button class="btn-set-a" id="btn-pool-a" onclick="setStatus('pool','available')">فاضية</button>
+        <button class="btn-set-b" id="btn-pool-b" onclick="setStatus('pool','busy')">فيها ناس</button>
+        <button class="btn-set-r" id="btn-pool-r" onclick="openBookModal('pool')">احجز</button>
+      </div>
+    </div>
+
+    <!-- DYNAMIC ROOM ROWS INJECTED HERE -->
+    <div id="adminExtraRoomRows"></div>
+
+    <!-- DISCOUNT OFFER -->
+    <div class="admin-subsection">
+      <h4>💸 خصم عام على كل الأوض</h4>
+      <div class="discount-box">
+        <div class="discount-row">
+          <input type="number" id="discountPercent" placeholder="نسبة الخصم % (مثال: 20)" min="1" max="90" />
+          <button class="discount-toggle-btn is-off" id="discountToggleBtn" onclick="toggleDiscount()">تفعيل</button>
+        </div>
+        <div class="discount-status" id="discountStatus">الخصم مطفي دلوقتي</div>
+      </div>
+    </div>
+
+    <!-- ADD NEW ROOM -->
+    <div class="admin-subsection">
+      <h4>➕ إضافة أوضة جديدة</h4>
+      <div class="admin-form">
+        <input type="text" id="newRoomName" placeholder="اسم الأوضة (مثال: PS5 سينجل — أوضة 7)" />
+        <select id="newRoomType">
+          <option value="ps5single">🎮 PS5 سينجل</option>
+          <option value="ps5multi">🕹️ PS5 مالتي</option>
+          <option value="pool">🎱 بلياردو</option>
+        </select>
+        <input type="number" id="newRoomPrice" placeholder="السعر بالجنيه / ساعة" min="1" />
+        <input type="text" id="newRoomPlayers" placeholder="عدد اللاعبين (مثال: 2-4 لاعبين)" />
+        <textarea id="newRoomDesc" rows="2" placeholder="وصف مختصر للأوضة (اختياري)"></textarea>
+        <div class="checks">
+          <label><input type="checkbox" id="newRoomNetflix" checked /> 📺 نتفلكس</label>
+          <label><input type="checkbox" id="newRoomMatches" checked /> ⚽ ماتشات</label>
+        </div>
+        <div class="img-upload-row">
+          <label class="img-upload-label" for="newRoomImage">📷 ارفع صورة الأوضة (اختياري)</label>
+          <input type="file" id="newRoomImage" accept="image/*" onchange="handleImagePick(this,'newRoomImagePreview')" />
+          <img class="img-preview-thumb" id="newRoomImagePreview" alt="" />
+          <button type="button" class="img-clear-btn" id="newRoomImageClear" onclick="clearImagePick('newRoomImage','newRoomImagePreview')">✕</button>
+        </div>
+        <button class="admin-form-submit" onclick="addNewRoom()">إضافة الأوضة</button>
+      </div>
+      <div id="extraRoomsAdminList"></div>
+    </div>
+
+    <!-- ADD NEW OFFER -->
+    <div class="admin-subsection">
+      <h4>📢 إضافة عرض جديد</h4>
+      <div class="admin-form">
+        <input type="text" id="newOfferBadge" placeholder="شارة العرض (مثال: خصم 20%)" />
+        <input type="text" id="newOfferTitle" placeholder="عنوان العرض" />
+        <textarea id="newOfferDesc" rows="2" placeholder="تفاصيل العرض"></textarea>
+        <button class="admin-form-submit" onclick="addNewOffer()">نشر العرض</button>
+      </div>
+      <div id="offersAdminList"></div>
+    </div>
+
+    <!-- ROOM PHOTO UPLOAD -->
+    <div class="admin-subsection">
+      <h4>📷 صورة أوضة (أي أوضة)</h4>
+      <div class="admin-form">
+        <select id="roomPhotoSelect"></select>
+        <div class="img-upload-row">
+          <label class="img-upload-label" for="roomPhotoFile">📁 اختار صورة وارفعها</label>
+          <input type="file" id="roomPhotoFile" accept="image/*" onchange="handleImagePick(this,'roomPhotoPreview')" />
+          <img class="img-preview-thumb" id="roomPhotoPreview" alt="" />
+        </div>
+        <button class="admin-form-submit" onclick="uploadRoomPhoto()">رفع صورة الأوضة</button>
+        <button class="admin-form-submit" style="background:rgba(248,113,113,0.18);color:#f87171;border:1px solid rgba(248,113,113,0.4)" onclick="removeRoomPhoto()">حذف صورة الأوضة الحالية</button>
+      </div>
+    </div>
+
+    <!-- GALLERY PHOTO UPLOAD -->
+    <div class="admin-subsection">
+      <h4>🖼️ إضافة صورة لمعرض الصور</h4>
+      <div class="admin-form">
+        <input type="text" id="newGalleryTitle" placeholder="عنوان الصورة (مثال: 🎮 أوضة PS5)" />
+        <input type="text" id="newGalleryDesc" placeholder="وصف مختصر (اختياري)" />
+        <div class="img-upload-row">
+          <label class="img-upload-label" for="newGalleryFile">📁 اختار صورة وارفعها</label>
+          <input type="file" id="newGalleryFile" accept="image/*" onchange="handleImagePick(this,'newGalleryPreview')" />
+          <img class="img-preview-thumb" id="newGalleryPreview" alt="" />
+        </div>
+        <button class="admin-form-submit" onclick="addGalleryPhoto()">إضافة للمعرض</button>
+      </div>
+      <div id="galleryAdminList"></div>
+    </div>
+
+    <button class="admin-logout" onclick="logoutAdmin()">تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم نسخ الرقم!</div>
+
+<script>
+  const dateInput = document.getElementById('date');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  dateInput.value = today;
+
+  const sparklesEl = document.getElementById('sparkles');
+  for (let i = 0; i < 40; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sp';
+    sp.style.left = Math.random() * 100 + '%';
+    sp.style.top = Math.random() * 100 + '%';
+    sp.style.setProperty('--d', (3 + Math.random() * 4) + 's');
+    sp.style.setProperty('--delay', (Math.random() * 5) + 's');
+    sparklesEl.appendChild(sp);
+  }
+
+  function copyNumber(num, label) {
+    navigator.clipboard.writeText(num).then(() => {
+      showToast('✅ تم نسخ رقم ' + label + '!');
+    }).catch(() => {
+      showToast('📋 الرقم: ' + num);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function updatePricePreview() {
+    const roomSelect = document.getElementById('room');
+    const durationSelect = document.getElementById('duration');
+    const preview = document.getElementById('pricePreview');
+    const valueEl = document.getElementById('pricePreviewValue');
+    const detailEl = document.getElementById('pricePreviewDetail');
+    const roomOpt = roomSelect.options[roomSelect.selectedIndex];
+    const durOpt = durationSelect.options[durationSelect.selectedIndex];
+    const pricePerHour = roomOpt ? parseFloat(roomOpt.dataset.price) : NaN;
+    const basePerHour  = roomOpt && roomOpt.dataset.basePrice ? parseFloat(roomOpt.dataset.basePrice) : pricePerHour;
+    const hours = durOpt ? parseFloat(durOpt.value) : NaN;
+    if (!isNaN(pricePerHour) && !isNaN(hours) && hours > 0) {
+      const total = pricePerHour * hours;
+      const isDiscounted = discountState.active && discountState.percent > 0 && basePerHour > pricePerHour;
+      if (isDiscounted) {
+        const baseTotal = basePerHour * hours;
+        valueEl.innerHTML = '<span class="price-old">' + baseTotal + '</span> ' + total + ' <small>جنيه</small>';
+        detailEl.textContent = `(${pricePerHour} ج/ساعة بعد خصم ${discountState.percent}% × ${durOpt.dataset.label})`;
+      } else {
+        valueEl.innerHTML = total + ' <small>جنيه</small>';
+        detailEl.textContent = `(${pricePerHour} ج/ساعة × ${durOpt.dataset.label})`;
+      }
+      preview.classList.add('active');
+    } else {
+      valueEl.innerHTML = '— <small>اختار الأوضة والمدة</small>';
+      detailEl.textContent = '';
+      preview.classList.remove('active');
+    }
+  }
+
+  function submitBooking() {
+    const name     = document.getElementById('name').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const roomSelect = document.getElementById('room');
+    const durationSelect = document.getElementById('duration');
+    const room     = roomSelect.value;
+    const players  = document.getElementById('players').value;
+    const date     = document.getElementById('date').value;
+    const time     = document.getElementById('time').value;
+    const duration = durationSelect.value;
+    const payment  = document.getElementById('payment-method').value;
+    const notes    = document.getElementById('notes').value.trim();
+    if (!name || !phone || !room || !players || !date || !time || !duration || !payment) {
+      alert('من فضلك ملي كل الخانات المطلوبة ✋');
+      return;
+    }
+
+    // ── CHECK CONFLICT ──
+    // Convert Arabic time format to 24h for comparison
+    function arabicTimeTo24(t) {
+      if (!t) return '00:00';
+      if (t.includes('ص')) {
+        let [h, rest] = t.replace(' ص','').split(':');
+        h = parseInt(h); if (h === 12) h = 0;
+        return String(h).padStart(2,'0') + ':' + rest;
+      } else if (t.includes('م')) {
+        let [h, rest] = t.replace(' م','').split(':');
+        h = parseInt(h); if (h !== 12) h += 12;
+        return String(h).padStart(2,'0') + ':' + rest;
+      }
+      return t;
+    }
+    const time24 = arabicTimeTo24(time);
+    // Calculate end time from duration
+    const durationHours = parseFloat(document.getElementById('duration').value) || 1;
+    const [startH, startM] = time24.split(':').map(Number);
+    const endTotalMins = startH * 60 + startM + durationHours * 60;
+    const endH = Math.floor(endTotalMins / 60) % 24;
+    const endM = endTotalMins % 60;
+    const endTime24 = pad(endH) + ':' + pad(endM);
+    const conflict = checkRoomConflict(room, time24, endTime24);
+    if (conflict) {
+      if (conflict.type === 'busy') {
+        showConflictAlert(
+          '⚠️ الأوضة فيها ناس!',
+          'الأوضة دي مشغولة دلوقتي.\nاختار أوضة تانية من الأوض المتاحة أدناه 👇',
+          room, time24, document.getElementById('date').value, endTime24
+        );
+        return;
+      }
+      if (conflict.type === 'booked') {
+        const isToday = !conflict.date || conflict.date === todayStr();
+        const dateLabel = isToday ? 'النهارده' : 'يوم ' + fmtDate(conflict.date);
+        showConflictAlert(
+          '🚫 الأوضة محجوزة!',
+          'الأوضة دي محجوزة ' + dateLabel + '\nمن ' + fmt(conflict.from) + ' لحد ' + fmt(conflict.to) + '\n\nاختار أوضة تانية من الأوض المتاحة أدناه 👇',
+          room, time24, document.getElementById('date').value, endTime24
+        );
+        return;
+      }
+    }
+    const roomLabels = {
+      ps5single1: '🎮 PS5 سينجل — أوضة 1 (75 ج/ساعة)',
+      ps5single2: '🎮 PS5 سينجل — أوضة 2 (75 ج/ساعة)',
+      ps5multi1:  '🕹️ PS5 مالتي — أوضة 3 (85 ج/ساعة)',
+      ps5multi2:  '🕹️ PS5 مالتي — أوضة 4 (85 ج/ساعة)',
+      ps5multi3:  '🕹️ PS5 مالتي — أوضة 5 (85 ج/ساعة)',
+      pool:       '🎱 بلياردو — أوضة 6 (120 ج/ساعة)'
+    };
+    // For dynamically-added rooms (or as a fallback), use the select option's own text,
+    // which already includes the full label and price.
+    if (!roomLabels[room]) {
+      const dynOpt = roomSelect.options[roomSelect.selectedIndex];
+      roomLabels[room] = dynOpt ? dynOpt.textContent : room;
+    }
+    const payLabels = {
+      cash:      '💵 كاش عند الوصول',
+      vodafone:  '🔴 فودافون كاش',
+      instapay:  '💜 انستا باي'
+    };
+    const roomOpt = roomSelect.options[roomSelect.selectedIndex];
+    const durOpt = durationSelect.options[durationSelect.selectedIndex];
+    const pricePerHour = parseFloat(roomOpt.dataset.price);
+    const basePerHour  = roomOpt.dataset.basePrice ? parseFloat(roomOpt.dataset.basePrice) : pricePerHour;
+    const hours = parseFloat(durOpt.value);
+    const totalPrice = pricePerHour * hours;
+    const isDiscounted = discountState.active && discountState.percent > 0 && basePerHour > pricePerHour;
+    const discountLine = isDiscounted ? `🔥 خصم ${discountState.percent}% مطبق (بدل ${basePerHour * hours} جنيه)\n` : '';
+    const durationLabel = durOpt.dataset.label;
+    const msg =
+      `مرحباً M&A Pro Gaming 👋\n\n` +
+      `عايز أحجز:\n` +
+      `👤 الاسم: ${name}\n` +
+      `📱 الموبايل: ${phone}\n` +
+      `🎮 الأوضة: ${roomLabels[room]}\n` +
+      `👥 عدد اللاعبين: ${players}\n` +
+      `📅 اليوم: ${date}\n` +
+      `⏰ الوقت: ${time}\n` +
+      `⌛ المدة: ${durationLabel}\n` +
+      discountLine +
+      `💰 السعر الإجمالي: ${totalPrice} جنيه\n` +
+      `💳 الدفع: ${payLabels[payment]}\n` +
+      (notes ? `📝 ملاحظات: ${notes}\n` : '') +
+      `\nلو في أوضة متاحة أكدولي الحجز 🙏`;
+    const waLink = `https://wa.me/201013512258?text=${encodeURIComponent(msg)}`;
+    document.getElementById('modal-link').href = waLink;
+    document.getElementById('modal-msg').textContent =
+      `حجز ${roomLabels[room]} ليوم ${date} الساعة ${time} لمدة ${durationLabel} — السعر الإجمالي ${totalPrice} جنيه.`;
+    document.getElementById('modal').classList.add('show');
+  }
+
+  // ── FIREBASE CONFIG ──
+  const firebaseConfig = {
+    apiKey: "AIzaSyD6JAVMdYZ_PkZ_g2qi01vK29hbL_kv5GI",
+    authDomain: "ma-pro-gaming.firebaseapp.com",
+    databaseURL: "https://ma-pro-gaming-default-rtdb.firebaseio.com",
+    projectId: "ma-pro-gaming",
+    storageBucket: "ma-pro-gaming.firebasestorage.app",
+    messagingSenderId: "799262618033",
+    appId: "1:799262618033:web:e36c5b005e67e29a4d8d90",
+    measurementId: "G-FHPNVN6ZP7"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // ── CONSTANTS ──
+  const ADMIN_PASS = 'alaa2025';
+  const ROOMS = ['ps5single1','ps5single2','ps5multi1','ps5multi2','ps5multi3','pool'];
+  const STATUS_CONFIG = {
+    available: { cls:'status-available', dot:'status-dot-a', text:'فاضية',    card:'' },
+    busy:      { cls:'status-busy',      dot:'status-dot-b', text:'فيها ناس', card:'room-busy' },
+    booked:    { cls:'status-booked',    dot:'status-dot-r', text:'محجوزة',   card:'room-booked' },
+  };
+  const ROOM_LABELS = {
+    ps5single1:'🎮 PS5 سينجل — أوضة 1',
+    ps5single2:'🎮 PS5 سينجل — أوضة 2',
+    ps5multi1:'🕹️ PS5 مالتي — أوضة 3',
+    ps5multi2:'🕹️ PS5 مالتي — أوضة 4',
+    ps5multi3:'🕹️ PS5 مالتي — أوضة 5',
+    pool:'🎱 البلياردو — أوضة 6',
+  };
+
+  let bookingTimers = {};
+  let currentBookRoom = null;
+  let roomsData = {}; // store current data for all rooms
+  let discountState = { active: false, percent: 0 }; // global discount on all rooms
+  let roomPhotosState = {}; // { roomId: dataUrl } — overlay photos for ANY room (fixed or dynamic)
+
+  const pad = n => String(n).padStart(2,'0');
+
+  // Convert "HH:MM" to display "H:MM ص/م"
+  function fmt(t) {
+    if (!t) return '';
+    let [h, m] = t.split(':').map(Number);
+    const ampm = h < 12 ? 'ص' : 'م';
+    h = h % 12 || 12;
+    return h + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+  }
+
+  // Format date "YYYY-MM-DD" to Arabic display
+  function fmtDate(d) {
+    if (!d) return '';
+    const [y, mo, day] = d.split('-');
+    const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return day + ' ' + months[parseInt(mo)-1];
+  }
+
+  function todayStr() {
+    const n = new Date();
+    return n.getFullYear() + '-' + pad(n.getMonth()+1) + '-' + pad(n.getDate());
+  }
+
+  // ── APPLY STATUS UI ──
+  function applyStatus(room, data) {
+    let status, fromTime, toTime, bookDate;
+    if (typeof data === 'object' && data !== null) {
+      status   = data.status   || 'available';
+      fromTime = data.fromTime || null;
+      toTime   = data.toTime   || null;
+      bookDate = data.bookDate || null;
+    } else {
+      status = data || 'available';
+      fromTime = toTime = bookDate = null;
+    }
+
+    // Auto-release check: if booked date/time already passed
+    if (status === 'booked' && bookDate && toTime) {
+      const now = new Date();
+      const [h, m] = toTime.split(':').map(Number);
+      const endDT = new Date(bookDate + 'T' + pad(h) + ':' + pad(m) + ':00');
+      if (now >= endDT) {
+        // Expired — release
+        db.ref('rooms/' + room).set({ status: 'available', fromTime: null, toTime: null, bookDate: null });
+        return;
+      }
+    }
+
+    roomsData[room] = { status, fromTime, toTime, bookDate };
+
+    const cfg   = STATUS_CONFIG[status];
+    const badge = document.getElementById('badge-' + room);
+    const card  = document.getElementById('card-' + room);
+    if (!badge || !card) return;
+
+    // Determine if booking is currently active (today and within time range)
+    let isCurrentlyBooked = false;
+    let isFutureBooked    = false;
+    if (status === 'booked' && bookDate && fromTime && toTime) {
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const [fh, fm] = fromTime.split(':').map(Number);
+      const [th, tm] = toTime.split(':').map(Number);
+      const fromMins = fh * 60 + fm;
+      const toMins   = th * 60 + tm;
+      if (bookDate === todayStr()) {
+        if (nowMins >= fromMins && nowMins < toMins) isCurrentlyBooked = true;
+        else if (nowMins < fromMins) isFutureBooked = true; // today but not yet
+      } else if (bookDate > todayStr()) {
+        isFutureBooked = true; // future date
+      }
+    } else if (status === 'booked' && !bookDate) {
+      isCurrentlyBooked = true;
+    }
+
+    // Build badge HTML
+    let badgeHTML, effectiveStatus;
+    if (isCurrentlyBooked) {
+      effectiveStatus = 'booked';
+      const bCfg = STATUS_CONFIG['booked'];
+      badgeHTML = '<span class="' + bCfg.dot + '"></span>محجوزة';
+      if (fromTime && toTime) {
+        badgeHTML += '<span class="booking-time">من ' + fmt(fromTime) + ' لـ ' + fmt(toTime) + '</span>';
+      }
+      badge.className = 'status-badge ' + bCfg.cls;
+    } else if (isFutureBooked) {
+      effectiveStatus = 'available'; // visually available but has future booking
+      const aCfg = STATUS_CONFIG['available'];
+      badgeHTML = '<span class="' + aCfg.dot + '"></span>فاضية';
+      const isToday2 = bookDate === todayStr();
+      const dateLabel = isToday2 ? 'النهارده' : 'يوم ' + fmtDate(bookDate);
+      badgeHTML += '<span class="booking-time" style="color:#facc15">⏳ محجوزة ' + dateLabel + ' من ' + fmt(fromTime) + '</span>';
+      badge.className = 'status-badge ' + aCfg.cls;
+    } else if (status === 'busy') {
+      effectiveStatus = 'busy';
+      const bCfg = STATUS_CONFIG['busy'];
+      badgeHTML = '<span class="' + bCfg.dot + '"></span>فيها ناس';
+      badgeHTML += '<span class="booking-time">مشغولة دلوقتي</span>';
+      badge.className = 'status-badge ' + bCfg.cls;
+    } else {
+      effectiveStatus = status;
+      const sCfg = STATUS_CONFIG[status] || STATUS_CONFIG['available'];
+      badgeHTML = '<span class="' + sCfg.dot + '"></span>' + sCfg.text;
+      badge.className = 'status-badge ' + sCfg.cls;
+    }
+    badge.innerHTML = badgeHTML;
+
+    card.classList.remove('room-busy','room-booked');
+    const effCfg = STATUS_CONFIG[effectiveStatus] || STATUS_CONFIG['available'];
+    if (effCfg.card) card.classList.add(effCfg.card);
+
+    // Update admin buttons active state
+    ['a','b','r'].forEach(k => {
+      const btn = document.getElementById('btn-' + room + '-' + k);
+      if (btn) btn.classList.remove('active');
+    });
+    const map = {available:'a', busy:'b', booked:'r'};
+    const activeBtn = document.getElementById('btn-' + room + '-' + map[status]);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    // Schedule auto-release
+    if (status === 'booked' && toTime) {
+      scheduleAutoRelease(room, bookDate, toTime);
+    } else {
+      if (bookingTimers[room]) { clearTimeout(bookingTimers[room]); delete bookingTimers[room]; }
+    }
+  }
+
+  // ── AUTO RELEASE ──
+  function scheduleAutoRelease(room, bookDate, toTime) {
+    if (bookingTimers[room]) clearTimeout(bookingTimers[room]);
+    const dateStr = bookDate || todayStr();
+    const [h, m] = toTime.split(':').map(Number);
+    const end = new Date(dateStr + 'T' + pad(h) + ':' + pad(m) + ':00');
+    const diff = end - new Date();
+    if (diff <= 0) {
+      db.ref('rooms/' + room).set({ status: 'available', fromTime: null, toTime: null, bookDate: null });
+      return;
+    }
+    bookingTimers[room] = setTimeout(() => {
+      db.ref('rooms/' + room).set({ status: 'available', fromTime: null, toTime: null, bookDate: null });
+    }, diff);
+  }
+
+  // ── FIREBASE WRITE ──
+  function setStatus(room, status) {
+    db.ref('rooms/' + room).set({ status: status, fromTime: null, toTime: null, bookDate: null });
+  }
+
+  // ── FIREBASE LISTEN ──
+  function loadStatuses() {
+    ROOMS.forEach(r => {
+      db.ref('rooms/' + r).on('value', (snapshot) => {
+        const data = snapshot.val() || { status: 'available' };
+        applyStatus(r, data);
+      });
+    });
+  }
+
+  // ── BOOKING MODAL ──
+  function openBookModal(room) {
+    currentBookRoom = room;
+    document.getElementById('bookModalRoomName').textContent = ROOM_LABELS[room] || room;
+    const now = new Date();
+    // Default: today, now → now+2h
+    document.getElementById('bookDate').value = todayStr();
+    document.getElementById('bookDate').min   = todayStr();
+    document.getElementById('bookFrom').value = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const end = new Date(now.getTime() + 2*60*60*1000);
+    document.getElementById('bookTo').value = pad(end.getHours()) + ':' + pad(end.getMinutes());
+    document.getElementById('bookModal').classList.add('show');
+  }
+
+  function closeBookModal() {
+    document.getElementById('bookModal').classList.remove('show');
+    currentBookRoom = null;
+  }
+
+  function confirmBooking() {
+    if (!currentBookRoom) return;
+    const from     = document.getElementById('bookFrom').value;
+    const to       = document.getElementById('bookTo').value;
+    const bookDate = document.getElementById('bookDate').value;
+    if (!from || !to || !bookDate) { alert('اختار التاريخ ووقت البداية والنهاية ✋'); return; }
+    if (bookDate === todayStr() && from >= to) { alert('وقت النهاية لازم يكون بعد البداية ✋'); return; }
+    db.ref('rooms/' + currentBookRoom).set({
+      status: 'booked',
+      fromTime: from,
+      toTime: to,
+      bookDate: bookDate
+    });
+    closeBookModal();
+    const isToday = bookDate === todayStr();
+    const dateLabel = isToday ? 'النهارده' : 'يوم ' + fmtDate(bookDate);
+    showToast('✅ تم الحجز ' + dateLabel + ' من ' + fmt(from) + ' لـ ' + fmt(to));
+  }
+
+  // ── CHECK CONFLICT WHEN USER BOOKS ──
+  // requestedStart and requestedEnd are both "HH:MM" in 24h format
+  function toMins(t) {
+    if (!t) return 0;
+    const [h, m] = t.split(':').map(Number);
+    return h * 60 + m;
+  }
+
+  function checkRoomConflict(roomId, requestedStart, requestedEnd) {
+    const data = roomsData[roomId];
+    if (!data) return null;
+
+    // Busy = always conflict
+    if (data.status === 'busy') {
+      return { type: 'busy' };
+    }
+
+    if (data.status === 'booked' && data.fromTime && data.toTime) {
+      const reqDate    = document.getElementById('date').value || todayStr();
+      const bookedDate = data.bookDate || todayStr();
+
+      // Only conflict if same date
+      if (reqDate !== bookedDate) return null;
+
+      const reqStart  = toMins(requestedStart);
+      const reqEnd    = requestedEnd ? toMins(requestedEnd) : reqStart + 60;
+      const bookStart = toMins(data.fromTime);
+      const bookEnd   = toMins(data.toTime);
+
+      // Overlap: range A overlaps range B if A.start < B.end AND B.start < A.end
+      if (reqStart < bookEnd && reqEnd > bookStart) {
+        return { type: 'booked', from: data.fromTime, to: data.toTime, date: bookedDate };
+      }
+    }
+    return null;
+  }
+
+  // ── ADMIN UI ──
+  function toggleAdmin() {
+    document.getElementById('adminPanel').classList.toggle('open');
+  }
+
+  function checkPass() {
+    const val = document.getElementById('adminPass').value;
+    if (val === ADMIN_PASS) {
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminRooms').classList.add('visible');
+    } else {
+      document.getElementById('adminPass').style.borderColor = '#f87171';
+      setTimeout(() => document.getElementById('adminPass').style.borderColor = '', 1000);
+    }
+  }
+
+  function logoutAdmin() {
+    document.getElementById('adminLogin').style.display = 'flex';
+    document.getElementById('adminRooms').classList.remove('visible');
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminPanel').classList.remove('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+
+  // ── HTML ESCAPE (admin-entered text safety) ──
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = (str === null || str === undefined) ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  // ── IMAGE UPLOAD HELPERS ──
+  // Resize + compress an image file down to a reasonable size, return base64 dataURL
+  function fileToCompressedDataURL(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+        reject(new Error('مش ملف صورة'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('فشل قراءة الملف'));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('فشل تحميل الصورة'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          const max = maxDim || 1000;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Store the last-picked compressed dataURL per input id, so the submit handler can read it
+  const pickedImages = {};
+
+  function handleImagePick(inputEl, previewId) {
+    const file = inputEl.files && inputEl.files[0];
+    const preview = document.getElementById(previewId);
+    const clearBtn = document.getElementById(inputEl.id + 'Clear');
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      alert('الصورة كبيرة أوي، اختار صورة أصغر من 8 ميجا ✋');
+      inputEl.value = '';
+      return;
+    }
+    fileToCompressedDataURL(file, 1000, 0.78).then(dataUrl => {
+      pickedImages[inputEl.id] = dataUrl;
+      if (preview) { preview.src = dataUrl; preview.classList.add('show'); }
+      if (clearBtn) clearBtn.classList.add('show');
+    }).catch(() => {
+      alert('حصلت مشكلة في تحميل الصورة، جرب صورة تانية ✋');
+      inputEl.value = '';
+    });
+  }
+
+  function clearImagePick(inputId, previewId) {
+    delete pickedImages[inputId];
+    const inputEl = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+    const clearBtn = document.getElementById(inputId + 'Clear');
+    if (inputEl) inputEl.value = '';
+    if (preview) { preview.src = ''; preview.classList.remove('show'); }
+    if (clearBtn) clearBtn.classList.remove('show');
+  }
+
+  // ── ROOM TYPE PRESETS (used for dynamically-added rooms) ──
+  function roomTypeMeta(type) {
+    const META = {
+      ps5single: { emoji: '🎮', cardClass: 'ps5single', primaryFeat: 'PS5 أصلي', defaultPlayers: 'لاعب واحد',
+        defaultDesc: 'تجربة PS5 فردية بأحدث الألعاب، شاشة كبيرة عالية الدقة، جو هادي ومريح.' },
+      ps5multi:  { emoji: '🕹️', cardClass: 'ps5multi', primaryFeat: 'PS5 أصلي', defaultPlayers: '2-4 لاعبين',
+        defaultDesc: 'العب مع صحابك من 2 لغاية 4 لاعبين، جو تنافسي وأحلى وقت مع الشلة.' },
+      pool:      { emoji: '🎱', cardClass: 'pool', primaryFeat: 'طاولة احترافية', defaultPlayers: '2-4 لاعبين',
+        defaultDesc: 'طاولة بلياردو احترافية في أوضة مريحة وهادية، أحلى وقت مع أصحابك أو تحدي تنافسي.' },
+    };
+    return META[type] || META.ps5single;
+  }
+
+  // ── DYNAMIC ROOMS STATE ──
+  const BASE_ROOMS = ROOMS.slice(); // the original 6 fixed rooms, captured before any dynamic additions
+  let extraRoomsConfig = {};
+  let extraRoomStatusListeners = {};
+
+  function buildRoomCard(id, cfg) {
+    const meta = roomTypeMeta(cfg.type);
+    const card = document.createElement('div');
+    card.className = 'room-card ' + meta.cardClass;
+    card.id = 'card-' + id;
+    card.dataset.room = id;
+    const netflixBadge = cfg.netflix ? '<span class="vbadge">📺 نتفلكس</span>' : '';
+    const matchesBadge = cfg.matches ? '<span class="vbadge">⚽ الماتشات</span>' : '';
+    const netflixFeat  = cfg.netflix ? '<span class="feat netflix">📺 نتفلكس</span>' : '';
+    const matchesFeat  = cfg.matches ? '<span class="feat matches">⚽ جميع الماتشات</span>' : '';
+    const photoHTML = cfg.photo
+      ? '<img class="room-photo" src="' + cfg.photo + '" alt="' + escapeHtml(cfg.name) + '"><div class="photo-shade"></div>'
+      : '';
+    card.innerHTML =
+      '<div class="room-visual">' +
+        photoHTML +
+        '<div class="room-emoji">' + meta.emoji + '</div>' +
+        '<div class="room-visual-badges">' + netflixBadge + matchesBadge + '</div>' +
+      '</div>' +
+      '<div class="room-stripe"></div>' +
+      '<div class="room-info">' +
+        '<div class="room-name">' +
+          '<span class="room-num">+</span>' +
+          escapeHtml(cfg.name) +
+          '<span id="badge-' + id + '" class="status-badge status-available"><span class="status-dot-a"></span>فاضية</span>' +
+        '</div>' +
+        '<div class="room-desc">' + escapeHtml(cfg.desc || meta.defaultDesc) + '</div>' +
+        '<div class="room-features">' +
+          '<span class="feat">' + meta.primaryFeat + '</span>' +
+          '<span class="feat">' + escapeHtml(cfg.players || meta.defaultPlayers) + '</span>' +
+          netflixFeat + matchesFeat +
+        '</div>' +
+        '<div class="room-footer">' +
+          '<div class="room-price" id="price-' + id + '" data-base-price="' + cfg.price + '"><span class="price-display">' + cfg.price + ' <small>جنيه / ساعة</small></span></div>' +
+          '<div class="avail"><span class="dot"></span> متاحة</div>' +
+        '</div>' +
+      '</div>';
+    return card;
+  }
+
+  function buildAdminRoomRow(id, cfg) {
+    const meta = roomTypeMeta(cfg.type);
+    const row = document.createElement('div');
+    row.className = 'admin-room-row';
+    row.innerHTML =
+      '<div class="admin-room-label">' + meta.emoji + ' ' + escapeHtml(cfg.name) + '</div>' +
+      '<div class="admin-room-btns">' +
+        '<button class="btn-set-a" id="btn-' + id + '-a">فاضية</button>' +
+        '<button class="btn-set-b" id="btn-' + id + '-b">فيها ناس</button>' +
+        '<button class="btn-set-r" id="btn-' + id + '-r">احجز</button>' +
+      '</div>' +
+      '<button class="admin-list-del" style="width:100%;margin-top:.35rem">🗑️ حذف الأوضة دي</button>';
+    row.querySelector('#btn-' + id + '-a').onclick = () => setStatus(id, 'available');
+    row.querySelector('#btn-' + id + '-b').onclick = () => setStatus(id, 'busy');
+    row.querySelector('#btn-' + id + '-r').onclick = () => openBookModal(id);
+    row.querySelector('.admin-list-del').onclick = () => deleteRoom(id);
+    return row;
+  }
+
+  function buildRoomOption(id, cfg) {
+    const meta = roomTypeMeta(cfg.type);
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.dataset.price = cfg.price;
+    opt.dataset.extra = '1';
+    opt.textContent = meta.emoji + ' ' + cfg.name + ' (' + cfg.price + ' ج/ساعة)';
+    return opt;
+  }
+
+  function syncExtraRooms(data) {
+    data = data || {};
+    extraRoomsConfig = data;
+
+    // Reset ROOMS / ROOM_LABELS to base + current extras
+    ROOMS.length = 0;
+    ROOMS.push.apply(ROOMS, BASE_ROOMS);
+    Object.keys(ROOM_LABELS).forEach(k => { if (BASE_ROOMS.indexOf(k) === -1) delete ROOM_LABELS[k]; });
+
+    // Detach status listeners for rooms that no longer exist
+    Object.keys(extraRoomStatusListeners).forEach(id => {
+      if (!data[id]) {
+        db.ref('rooms/' + id).off('value', extraRoomStatusListeners[id]);
+        delete extraRoomStatusListeners[id];
+      }
+    });
+
+    const grid = document.getElementById('extraRoomsGrid');
+    const adminRows = document.getElementById('adminExtraRoomRows');
+    const adminList = document.getElementById('extraRoomsAdminList');
+    const sel = document.getElementById('room');
+    grid.innerHTML = '';
+    adminRows.innerHTML = '';
+    adminList.innerHTML = '';
+    Array.prototype.slice.call(sel.querySelectorAll('option[data-extra="1"]')).forEach(o => o.remove());
+
+    const ids = Object.keys(data);
+    if (ids.length === 0) {
+      adminList.innerHTML = '<div class="admin-empty-note">مفيش أوض إضافية لسه</div>';
+    }
+
+    ids.forEach(id => {
+      const cfg = data[id];
+      ROOMS.push(id);
+      ROOM_LABELS[id] = roomTypeMeta(cfg.type).emoji + ' ' + cfg.name;
+
+      grid.appendChild(buildRoomCard(id, cfg));
+      adminRows.appendChild(buildAdminRoomRow(id, cfg));
+      sel.appendChild(buildRoomOption(id, cfg));
+
+      const item = document.createElement('div');
+      item.className = 'admin-list-item';
+      const span = document.createElement('span');
+      span.textContent = roomTypeMeta(cfg.type).emoji + ' ' + cfg.name + ' — ' + cfg.price + ' ج/س';
+      const delBtn = document.createElement('button');
+      delBtn.className = 'admin-list-del';
+      delBtn.textContent = '🗑️ حذف';
+      delBtn.onclick = () => deleteRoom(id);
+      item.appendChild(span);
+      item.appendChild(delBtn);
+      adminList.appendChild(item);
+
+      if (!extraRoomStatusListeners[id]) {
+        const cb = (snapshot) => {
+          const sdata = snapshot.val() || { status: 'available' };
+          applyStatus(id, sdata);
+        };
+        db.ref('rooms/' + id).on('value', cb);
+        extraRoomStatusListeners[id] = cb;
+      }
+    });
+
+    refreshAllPrices();
+    refreshRoomPhotoSelect();
+  }
+
+  function addNewRoom() {
+    const name    = document.getElementById('newRoomName').value.trim();
+    const type    = document.getElementById('newRoomType').value;
+    const price   = parseFloat(document.getElementById('newRoomPrice').value);
+    const players = document.getElementById('newRoomPlayers').value.trim();
+    const desc    = document.getElementById('newRoomDesc').value.trim();
+    const netflix = document.getElementById('newRoomNetflix').checked;
+    const matches = document.getElementById('newRoomMatches').checked;
+    const photo   = pickedImages['newRoomImage'] || null;
+    if (!name || !price || price <= 0) {
+      alert('من فضلك اكتب اسم الأوضة والسعر ✋');
+      return;
+    }
+    const newRef = db.ref('extraRooms').push();
+    const payload = { name, type, price, players, desc, netflix, matches, createdAt: Date.now() };
+    if (photo) payload.photo = photo;
+    newRef.set(payload);
+    document.getElementById('newRoomName').value = '';
+    document.getElementById('newRoomPrice').value = '';
+    document.getElementById('newRoomPlayers').value = '';
+    document.getElementById('newRoomDesc').value = '';
+    clearImagePick('newRoomImage','newRoomImagePreview');
+    showToast('✅ تمت إضافة الأوضة');
+  }
+
+  function deleteRoom(id) {
+    if (!confirm('متأكد إنك عايز تمسح الأوضة دي؟')) return;
+    db.ref('extraRooms/' + id).remove();
+    db.ref('rooms/' + id).remove();
+  }
+
+  db.ref('extraRooms').on('value', (snapshot) => {
+    syncExtraRooms(snapshot.val());
+  });
+
+  // ── OFFERS ──
+  function buildOfferCard(cfg) {
+    const card = document.createElement('div');
+    card.className = 'offer-card';
+    card.innerHTML =
+      (cfg.badge ? '<div class="offer-badge">' + escapeHtml(cfg.badge) + '</div>' : '') +
+      '<div class="offer-title">' + escapeHtml(cfg.title || '') + '</div>' +
+      '<div class="offer-desc">' + escapeHtml(cfg.desc || '') + '</div>';
+    return card;
+  }
+
+  function syncOffers(data) {
+    data = data || {};
+    const grid    = document.getElementById('offersGrid');
+    const section = document.getElementById('offersSection');
+    const adminList = document.getElementById('offersAdminList');
+    grid.innerHTML = '';
+    adminList.innerHTML = '';
+    const ids = Object.keys(data);
+    if (ids.length === 0) {
+      section.classList.remove('has-offers');
+      adminList.innerHTML = '<div class="admin-empty-note">مفيش عروض منشورة دلوقتي</div>';
+      return;
+    }
+    section.classList.add('has-offers');
+    ids.forEach(id => {
+      const cfg = data[id];
+      grid.appendChild(buildOfferCard(cfg));
+      const item = document.createElement('div');
+      item.className = 'admin-list-item';
+      const span = document.createElement('span');
+      span.textContent = cfg.title || cfg.badge || 'عرض';
+      const delBtn = document.createElement('button');
+      delBtn.className = 'admin-list-del';
+      delBtn.textContent = '🗑️ حذف';
+      delBtn.onclick = () => deleteOffer(id);
+      item.appendChild(span);
+      item.appendChild(delBtn);
+      adminList.appendChild(item);
+    });
+  }
+
+  function addNewOffer() {
+    const badge = document.getElementById('newOfferBadge').value.trim();
+    const title = document.getElementById('newOfferTitle').value.trim();
+    const desc  = document.getElementById('newOfferDesc').value.trim();
+    if (!title) {
+      alert('من فضلك اكتب عنوان العرض ✋');
+      return;
+    }
+    const newRef = db.ref('offers').push();
+    newRef.set({ badge, title, desc, createdAt: Date.now() });
+    document.getElementById('newOfferBadge').value = '';
+    document.getElementById('newOfferTitle').value = '';
+    document.getElementById('newOfferDesc').value = '';
+    showToast('✅ تم نشر العرض');
+  }
+
+  function deleteOffer(id) {
+    if (!confirm('متأكد إنك عايز تمسح العرض ده؟')) return;
+    db.ref('offers/' + id).remove();
+  }
+
+  db.ref('offers').on('value', (snapshot) => {
+    syncOffers(snapshot.val());
+  });
+
+  // ── GLOBAL DISCOUNT ──
+  function getDiscountedPrice(basePrice) {
+    if (!discountState.active || !discountState.percent) return basePrice;
+    const discounted = basePrice - (basePrice * discountState.percent / 100);
+    return Math.round(discounted);
+  }
+
+  // Update a single room-price element (works for static + dynamic rooms)
+  function applyPriceDisplay(room) {
+    const el = document.getElementById('price-' + room);
+    if (!el) return;
+    const base = parseFloat(el.dataset.basePrice);
+    if (isNaN(base)) return;
+    const span = el.querySelector('.price-display');
+    if (!span) return;
+    if (discountState.active && discountState.percent > 0) {
+      const newPrice = getDiscountedPrice(base);
+      span.innerHTML = '<span class="price-old">' + base + '</span> <span class="price-new">' + newPrice + '</span> <small>جنيه / ساعة</small>';
+    } else {
+      span.innerHTML = base + ' <small>جنيه / ساعة</small>';
+    }
+  }
+
+  // Refresh every room card price + booking select option labels + price preview
+  function refreshAllPrices() {
+    ROOMS.forEach(applyPriceDisplay);
+
+    // Update booking select option labels & data-price to reflect discount
+    const sel = document.getElementById('room');
+    if (sel) {
+      Array.prototype.forEach.call(sel.options, opt => {
+        if (!opt.value) return;
+        if (!opt.dataset.basePrice) opt.dataset.basePrice = opt.dataset.price; // capture original once
+        const base = parseFloat(opt.dataset.basePrice);
+        if (isNaN(base)) return;
+        const effective = getDiscountedPrice(base);
+        opt.dataset.price = effective;
+        // Rebuild label text, replacing the trailing "(xx ج/ساعة)" part
+        const label = opt.textContent.replace(/\(\d+(\.\d+)?\s*ج\/ساعة\)\s*$/,'').trim();
+        if (discountState.active && discountState.percent > 0) {
+          opt.textContent = label + ' (' + effective + ' ج/ساعة بعد خصم ' + discountState.percent + '%) ';
+        } else {
+          opt.textContent = label + ' (' + base + ' ج/ساعة)';
+        }
+      });
+    }
+    updatePricePreview();
+  }
+
+  function toggleDiscount() {
+    const percentInput = document.getElementById('discountPercent');
+    if (!discountState.active) {
+      const pct = parseFloat(percentInput.value);
+      if (!pct || pct <= 0 || pct >= 100) {
+        alert('من فضلك اكتب نسبة خصم صحيحة بين 1 و 90 ✋');
+        return;
+      }
+      db.ref('discount').set({ active: true, percent: pct });
+    } else {
+      db.ref('discount').set({ active: false, percent: discountState.percent || 0 });
+    }
+  }
+
+  function applyDiscountUI() {
+    const btn    = document.getElementById('discountToggleBtn');
+    const status = document.getElementById('discountStatus');
+    const input  = document.getElementById('discountPercent');
+    if (!btn || !status) return;
+    if (discountState.active && discountState.percent > 0) {
+      btn.textContent = 'إيقاف الخصم';
+      btn.className = 'discount-toggle-btn is-on';
+      status.textContent = '🔥 الخصم شغال دلوقتي — خصم ' + discountState.percent + '% على كل الأوض';
+      status.classList.add('active');
+      if (input && document.activeElement !== input) input.value = discountState.percent;
+    } else {
+      btn.textContent = 'تفعيل';
+      btn.className = 'discount-toggle-btn is-off';
+      status.textContent = 'الخصم مطفي دلوقتي';
+      status.classList.remove('active');
+    }
+  }
+
+  db.ref('discount').on('value', (snapshot) => {
+    const data = snapshot.val() || { active: false, percent: 0 };
+    discountState = { active: !!data.active, percent: parseFloat(data.percent) || 0 };
+    applyDiscountUI();
+    refreshAllPrices();
+  });
+
+  // ── ROOM PHOTOS (works for fixed + dynamic rooms) ──
+  function applyRoomPhoto(roomId, dataUrl) {
+    const visual = document.querySelector('#card-' + roomId + ' .room-visual');
+    if (!visual) return;
+    let img = visual.querySelector('img.room-photo');
+    let shade = visual.querySelector('.photo-shade');
+    if (dataUrl) {
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'room-photo';
+        visual.insertBefore(img, visual.firstChild);
+      }
+      img.src = dataUrl;
+      if (!shade) {
+        shade = document.createElement('div');
+        shade.className = 'photo-shade';
+        visual.insertBefore(shade, img.nextSibling);
+      }
+    } else {
+      if (img) img.remove();
+      if (shade) shade.remove();
+    }
+  }
+
+  function refreshRoomPhotoSelect() {
+    const sel = document.getElementById('roomPhotoSelect');
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = '';
+    ROOMS.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r;
+      opt.textContent = ROOM_LABELS[r] || r;
+      sel.appendChild(opt);
+    });
+    if (prevVal && ROOMS.indexOf(prevVal) !== -1) sel.value = prevVal;
+  }
+
+  function uploadRoomPhoto() {
+    const sel = document.getElementById('roomPhotoSelect');
+    const roomId = sel ? sel.value : null;
+    const dataUrl = pickedImages['roomPhotoFile'];
+    if (!roomId) { alert('اختار الأوضة الأول ✋'); return; }
+    if (!dataUrl) { alert('اختار صورة الأول ✋'); return; }
+    db.ref('roomPhotos/' + roomId).set(dataUrl);
+    clearImagePick('roomPhotoFile','roomPhotoPreview');
+    showToast('✅ تم رفع صورة الأوضة');
+  }
+
+  function removeRoomPhoto() {
+    const sel = document.getElementById('roomPhotoSelect');
+    const roomId = sel ? sel.value : null;
+    if (!roomId) return;
+    if (!confirm('متأكد إنك عايز تمسح صورة الأوضة دي؟')) return;
+    db.ref('roomPhotos/' + roomId).remove();
+    showToast('🗑️ تم حذف صورة الأوضة');
+  }
+
+  db.ref('roomPhotos').on('value', (snapshot) => {
+    const data = snapshot.val() || {};
+    roomPhotosState = data;
+    Object.keys(data).forEach(roomId => applyRoomPhoto(roomId, data[roomId]));
+    // Also clear photos for rooms that no longer have one
+    ROOMS.forEach(r => { if (!data[r]) applyRoomPhoto(r, null); });
+  });
+
+  // ── GALLERY PHOTOS (admin uploads) ──
+  function buildGalleryItem(id, cfg, index) {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.onclick = () => openLightbox(index);
+    item.innerHTML =
+      '<img src="' + cfg.photo + '" alt="' + escapeHtml(cfg.title || '') + '">' +
+      '<div class="gallery-overlay">' +
+        '<div class="gallery-title">' + escapeHtml(cfg.title || '') + '</div>' +
+        (cfg.desc ? '<div class="gallery-desc">' + escapeHtml(cfg.desc) + '</div>' : '') +
+      '</div>';
+    return item;
+  }
+
+  function syncGallery(data) {
+    data = data || {};
+    const adminList = document.getElementById('galleryAdminList');
+    if (adminList) adminList.innerHTML = '';
+    const ids = Object.keys(data);
+    if (adminList && ids.length === 0) {
+      adminList.innerHTML = '<div class="admin-empty-note">مفيش صور مضافة من الأدمن لسه</div>';
+    }
+    // Append admin-uploaded photos into the existing static gallery grid + lightbox arrays
+    const grid = document.querySelector('.gallery-grid');
+    if (grid) {
+      // Remove previously injected dynamic items first
+      Array.prototype.slice.call(grid.querySelectorAll('[data-dyn-gallery="1"]')).forEach(n => n.remove());
+      // Reset LB arrays to original static set, then append dynamic ones
+      LB_SRCS = LB_BASE_SRCS.slice();
+      LB_TITLES = LB_BASE_TITLES.slice();
+      ids.forEach(id => {
+        const cfg = data[id];
+        const idx = LB_SRCS.length;
+        LB_SRCS.push(cfg.photo);
+        LB_TITLES.push(cfg.title || '');
+        const node = buildGalleryItem(id, cfg, idx);
+        node.dataset.dynGallery = '1';
+        grid.appendChild(node);
+
+        if (adminList) {
+          const row = document.createElement('div');
+          row.className = 'admin-list-item';
+          const span = document.createElement('span');
+          span.textContent = cfg.title || 'صورة';
+          const delBtn = document.createElement('button');
+          delBtn.className = 'admin-list-del';
+          delBtn.textContent = '🗑️ حذف';
+          delBtn.onclick = () => deleteGalleryPhoto(id);
+          row.appendChild(span);
+          row.appendChild(delBtn);
+          adminList.appendChild(row);
+        }
+      });
+    }
+  }
+
+  function addGalleryPhoto() {
+    const title = document.getElementById('newGalleryTitle').value.trim();
+    const desc  = document.getElementById('newGalleryDesc').value.trim();
+    const photo = pickedImages['newGalleryFile'];
+    if (!photo) { alert('اختار صورة الأول ✋'); return; }
+    const newRef = db.ref('galleryPhotos').push();
+    newRef.set({ title, desc, photo, createdAt: Date.now() });
+    document.getElementById('newGalleryTitle').value = '';
+    document.getElementById('newGalleryDesc').value = '';
+    clearImagePick('newGalleryFile','newGalleryPreview');
+    showToast('✅ تمت إضافة الصورة للمعرض');
+  }
+
+  function deleteGalleryPhoto(id) {
+    if (!confirm('متأكد إنك عايز تمسح الصورة دي؟')) return;
+    db.ref('galleryPhotos/' + id).remove();
+  }
+
+  db.ref('galleryPhotos').on('value', (snapshot) => {
+    syncGallery(snapshot.val());
+  });
+
+  refreshRoomPhotoSelect();
+  loadStatuses();
+
+  // ── CONFLICT ALERT ──
+  function showConflictAlert(title, msg, conflictRoomId, requestedTime, requestedDate, requestedEndTime) {
+    document.getElementById('conflictTitle').textContent = title;
+    document.getElementById('conflictMsg').textContent = msg;
+
+    // Find available alternative rooms of same type
+    const suggBox  = document.getElementById('conflictSuggestions');
+    const suggList = document.getElementById('conflictSuggestionsList');
+    suggList.innerHTML = '';
+
+    if (conflictRoomId && requestedTime && requestedDate) {
+      // Determine room type
+      const isPS5Single = conflictRoomId.startsWith('ps5single');
+      const isPS5Multi  = conflictRoomId.startsWith('ps5multi');
+      const isPool      = conflictRoomId === 'pool';
+
+      // Find same-type rooms that are available at the requested time
+      const sameType = ROOMS.filter(r => {
+        if (isPS5Single) return r.startsWith('ps5single') && r !== conflictRoomId;
+        if (isPS5Multi)  return r.startsWith('ps5multi')  && r !== conflictRoomId;
+        if (isPool)      return r === 'pool' && r !== conflictRoomId;
+        return false;
+      });
+
+      const available = sameType.filter(r => !checkRoomConflict(r, requestedTime, requestedEndTime));
+
+      if (available.length > 0) {
+        suggBox.style.display = 'block';
+        available.forEach(r => {
+          const btn = document.createElement('button');
+          btn.textContent = ROOM_LABELS[r];
+          btn.style.cssText = 'width:100%;padding:.6rem 1rem;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.35);color:#4ade80;border-radius:8px;font-family:Cairo,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;text-align:right';
+          btn.onclick = () => {
+            // Switch room selection in form
+            const sel = document.getElementById('room');
+            for (let i = 0; i < sel.options.length; i++) {
+              if (sel.options[i].value === r) { sel.selectedIndex = i; break; }
+            }
+            updatePricePreview();
+            closeConflictModal();
+            showToast('✅ تم اختيار ' + ROOM_LABELS[r]);
+          };
+          suggList.appendChild(btn);
+        });
+      } else {
+        suggBox.style.display = 'none';
+      }
+    } else {
+      suggBox.style.display = 'none';
+    }
+
+    document.getElementById('conflictModal').classList.add('show');
+  }
+  function closeConflictModal() {
+    document.getElementById('conflictModal').classList.remove('show');
+  }
+
+  // ── EXPOSE FUNCTIONS TO GLOBAL SCOPE (needed for type=module) ──
+  window.setStatus      = setStatus;
+  window.toggleAdmin    = toggleAdmin;
+  window.checkPass      = checkPass;
+  window.logoutAdmin    = logoutAdmin;
+  window.closeModal     = closeModal;
+  window.openBookModal  = openBookModal;
+  window.closeBookModal = closeBookModal;
+  window.closeConflictModal = closeConflictModal;
+  window.confirmBooking = confirmBooking;
+  window.submitBooking  = submitBooking;
+  window.updatePricePreview = updatePricePreview;
+  window.copyNumber     = copyNumber;
+  window.openLightbox   = openLightbox;
+  window.closeLightbox  = closeLightbox;
+  window.moveLightbox   = moveLightbox;
+  window.addNewRoom     = addNewRoom;
+  window.deleteRoom     = deleteRoom;
+  window.addNewOffer    = addNewOffer;
+  window.deleteOffer    = deleteOffer;
+  window.toggleDiscount   = toggleDiscount;
+  window.handleImagePick  = handleImagePick;
+  window.clearImagePick   = clearImagePick;
+  window.uploadRoomPhoto  = uploadRoomPhoto;
+  window.removeRoomPhoto  = removeRoomPhoto;
+  window.addGalleryPhoto  = addGalleryPhoto;
+  window.deleteGalleryPhoto = deleteGalleryPhoto;
+
+  // ── GALLERY LIGHTBOX ──
+  const LB_BASE_SRCS = ["https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302206/img2_swvw6d.jpg",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg0",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg1",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg2",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg3",
+    "https://res.cloudinary.com/dbsjyek7g/image/upload/v1782302209/img1_atvvfj.jpg4"];
+  const LB_BASE_TITLES = ["🎱 البلياردو",
+    "🎮 PS5 — GTA V",
+    "🎮 PS5 — Crash CTR",
+    "🎮 PS5 — COD Black Ops",
+    "🎮 PS5 — WWE 2K25",
+    "🕹️ مالتي بلير",
+    "🏠 الاستقبال"];
+  let LB_SRCS = LB_BASE_SRCS.slice();
+  let LB_TITLES = LB_BASE_TITLES.slice();
+  let lbCurrent = 0;
+
+  function openLightbox(idx) {
+    lbCurrent = idx;
+    document.getElementById('lb-img').src = LB_SRCS[idx];
+    document.getElementById('lb-caption').textContent = LB_TITLES[idx];
+    document.getElementById('lightbox').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function moveLightbox(dir) {
+    lbCurrent = (lbCurrent + dir + LB_SRCS.length) % LB_SRCS.length;
+    document.getElementById('lb-img').src = LB_SRCS[lbCurrent];
+    document.getElementById('lb-caption').textContent = LB_TITLES[lbCurrent];
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('show')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') moveLightbox(-1);
+    if (e.key === 'ArrowLeft')  moveLightbox(1);
+  });
+
+</script>
+</body>
+</html>
